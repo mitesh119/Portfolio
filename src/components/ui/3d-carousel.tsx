@@ -69,9 +69,10 @@ const Carousel = memo(
     isCarouselActive: boolean;
   }) => {
     const isScreenSizeSm = useMediaQuery("(max-width: 640px)", { initializeWithValue: false });
+    const isScreenSizeLg = useMediaQuery("(min-width: 1024px)", { initializeWithValue: false });
     const faceCount = cards.length;
     // Fixed photo size, independent of how many photos there are; the ring grows to fit them.
-    const faceWidth = isScreenSizeSm ? 104 : 123;
+    const faceWidth = isScreenSizeSm ? 104 : isScreenSizeLg ? 230 : 160;
     const cylinderWidth = faceWidth * faceCount;
     const radius = cylinderWidth / (2 * Math.PI);
     const rotation = useMotionValue(0);
@@ -184,7 +185,7 @@ export function ThreeDPhotoCarousel({ images }: { images: CarouselImage[] }) {
   return (
     <div className="relative">
       {mounted ? createPortal(lightbox, document.body) : null}
-      <div className="relative h-[170px] w-full overflow-hidden sm:h-[280px] md:h-[360px]">
+      <div className="relative h-[170px] w-full overflow-hidden sm:h-[300px] md:h-[400px] lg:h-[500px]">
         <Carousel
           handleClick={handleClick}
           controls={controls}
