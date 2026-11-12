@@ -3,24 +3,34 @@
 import { ResearchOutput } from "@/components/research-output";
 import { GlobePulse, type GlobeMarker } from "@/components/ui/globe-pulse";
 import { CollaboratorsMarquee } from "@/components/collaborators-marquee";
+import researchData from "@/data/research.json";
 
-// Institution clusters for the 32 unique co-authors found across the 15
-// Scholar-indexed papers (deduplicated by name), plus the 3 collaborators
-// from the Collaborators page not yet co-authored on a Scholar paper.
-const markers: GlobeMarker[] = [
-  { location: [30.9679, 76.5271], label: "IIT Ropar — 10 co-authors", size: 0.11 },
-  { location: [24.7594, 93.9426], label: "Manipur University — 8 co-authors", size: 0.098 },
-  { location: [18.5593, 73.8078], label: "IISER Pune — Chandrakala Meena", size: 0.056 },
-  { location: [23.2156, 72.6836], label: "IIT Gandhinagar — Karthik S. Pushpavanam, Tanu Tiwari", size: 0.07 },
-  { location: [31.7756, 76.9668], label: "IIT Mandi — Amit Jaiswal", size: 0.056 },
-  { location: [45.7578, 4.832], label: "Laboratoire de Chimie, Lyon, France — 4 co-authors", size: 0.08 },
-  { location: [44.4949, 11.3426], label: "University of Bologna, Italy — Ivan Rivalta", size: 0.056 },
-  { location: [45.6833, -73.4333], label: "INRS, Canada — Dongling Ma", size: 0.056 },
-  { location: [42.7284, -73.6918], label: "Rensselaer Polytechnic Institute, USA", size: 0.056 },
-  { location: [18.5308, 73.806], label: "NCL Pune", size: 0.056 },
-  { location: [25.6751, 94.1086], label: "Nagaland University — Dr. Upasana Bora Sinha", size: 0.056 },
-  { location: [25.6087, 91.8933], label: "NEHU, Shillong", size: 0.056 },
-];
+interface Institution {
+  name: string;
+  location: number[];
+  /** Number of co-authors there, when they are not listed by name. */
+  count?: number;
+  /** Named collaborators there. */
+  people?: string[];
+}
+
+// Collaborating institutions live in src/data/research.json. The weekly sync
+// (scripts/sync-research.mjs) adds the institution of each new co-author,
+// using OpenAlex for the affiliation and its coordinates; entries can also be
+// added or corrected there by hand.
+const institutions: Institution[] = researchData.institutions;
+
+const markers: GlobeMarker[] = institutions.map(({ name, location, count, people }) => {
+  const total = (count ?? 0) + (people?.length ?? 0);
+  const detail =
+    people?.length && !count && people.length <= 3 ? people.join(", ") : total ? `${total} co-authors` : "";
+  return {
+    location: [location[0], location[1]],
+    label: detail ? `${name} — ${detail}` : name,
+    // One marker size step per co-author, so the busiest institutions read largest.
+    size: Math.min(0.14, 0.05 + 0.006 * Math.max(1, total)),
+  };
+});
 
 /**
  * Two-panel dashboard: headline research figures with a citations-per-year

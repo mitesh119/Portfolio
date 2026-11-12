@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { TimelineImageSlot } from "@/components/ui/timeline-image-slot";
 import { PointDot } from "@/components/ui/point-dot";
+import researchData from "@/data/research.json";
 
 interface Publication {
   title: string;
@@ -15,169 +16,15 @@ interface Publication {
   acknowledged?: boolean;
   /** Edited volume: counts as a publication, but its editor is not counted as a co-author. */
   edited?: boolean;
+  /** Google Scholar's id for the paper and its citation count, both filled in by the sync script. */
+  scholarId?: string;
+  citations?: number;
 }
 
-// Real, bibliographic data from Google Scholar (title / journal / year / authors — factual, not reproducing
-// article content), ordered newest to oldest by exact publication date. `link` is each paper's DOI/publisher
-// landing page (from Scholar); `toc` is the paper's own TOC graphic, mirrored from the author's Sites page.
-const publications: Publication[] = [
-  {
-    title: "Cholesterol Condensation and Phospholipid Convergence in cis-ssPalmO-phe Bilayers: A Molecular Dynamics Study",
-    journal: "ChemRxiv (preprint)",
-    year: "2026",
-    authors: ["Anjana Barange", "Miteshkumar Moirangthem", "Santosh Kumar Meena"],
-    link: "https://doi.org/10.26434/chemrxiv.15011622",
-  },
-  {
-    title: "Origin of Chirality in Nanobipyramids",
-    journal: "Small",
-    year: "2026",
-    authors: [
-      "Kush Kumar",
-      "Pablo Mariani",
-      "Emma Bagnouls",
-      "Ivan Rivalta",
-      "Stephane Parola",
-      "Anthony Desert",
-      "Santosh Kumar Meena",
-    ],
-    link: "https://doi.org/10.1002/smll.76340",
-    acknowledged: true,
-  },
-  {
-    title: "Decoding Membrane Biophysics for Nucleic Acid Delivery: Bridging Bilayer Simulations and Lipid Nanoparticle Functionality",
-    journal: "ChemRxiv (preprint)",
-    year: "2026",
-    authors: ["Anjana Barange", "Miteshkumar Moirangthem", "Santosh Kumar Meena"],
-    link: "https://doi.org/10.26434/chemrxiv.15008480",
-  },
-  {
-    title: "Unit-Cell Molecular Dynamics Framework for Cross-Linked Hydrogels: Linking Cross-Link Density, Hydration Shells, and Swelling",
-    journal: "ChemRxiv (preprint)",
-    year: "2026",
-    authors: ["Miteshkumar Moirangthem", "Tanu Tiwari", "Karthik Pushpavanam", "Santosh Kumar Meena"],
-    link: "https://doi.org/10.26434/chemrxiv.15008483",
-  },
-  {
-    title: "Tailoring the Fusogenic Properties of cis-ssPalmO-phe Based Lipid Nanoparticles for mRNA Delivery",
-    journal: "ChemRxiv (preprint)",
-    year: "2026",
-    authors: ["Anjana Barange", "Miteshkumar Moirangthem", "Meitram Niraj Luwang", "Santosh Kumar Meena"],
-    link: "https://doi.org/10.26434/chemrxiv.15008485",
-  },
-  {
-    title: "Facet Selective Adsorption and Mobility of Anthracene Based Nanocars on Gold Surfaces",
-    journal: "ChemRxiv (preprint)",
-    year: "2026",
-    authors: ["Kush Kumar", "Miteshkumar Moirangthem", "Santosh Kumar Meena"],
-    link: "https://doi.org/10.26434/chemrxiv.15008484",
-  },
-  {
-    title:
-      "Integrated Machine Learning and Molecular Dynamics for Functional Nanoparticle Design: Synthesis, Characterization, Force-Field Development, and Property Prediction",
-    journal: "Langmuir",
-    year: "2026",
-    authors: ["Miteshkumar Moirangthem", "Vrindha P.", "Irfan Ahmed Fani", "Chandrakala Meena", "Santosh Kumar Meena"],
-    link: "https://doi.org/10.1021/acs.langmuir.5c05632",
-    toc: "/images/toc/toc-1.png",
-  },
-  {
-    title: "From Crystallites to Columns: Hierarchical Zn/Ni Bimetallic MOF-Biopolymer Composite Beads as High-Capacity Adsorbents for 17β-Estradiol in Water",
-    journal: "Chemical Engineering Journal Advances",
-    year: "2026",
-    authors: [
-      "Anam Afaq",
-      "Kartiki Chandratre",
-      "Miteshkumar Moirangthem",
-      "Vikrant Sharma",
-      "Santosh Kumar Meena",
-      "Sarang P. Gumfekar",
-    ],
-    link: "https://www.sciencedirect.com/science/article/pii/S2666821126002048",
-    toc: "/images/toc/toc-2.png",
-  },
-  {
-    title: "Novel Copper-Thioproline Complex as an Efficient Catalyst for Knoevenagel Condensation in Green Solvent: DFT and Catalytic Activity Study",
-    journal: "ChemistrySelect",
-    year: "2026",
-    authors: [
-      "Sanatombi D. Khongbantabam",
-      "Atom Rajiv Singh",
-      "Miteshkumar Moirangthem",
-      "Lokendrajit Nahakpam",
-      "Santosh Kumar Meena",
-      "Laitonjam Warjeet Singh",
-      "Keisham Surjit Singh",
-    ],
-    link: "https://doi.org/10.1002/slct.202506138",
-    toc: "/images/toc/toc-3.png",
-  },
-  {
-    title: "Molecular Dynamics (MD)",
-    journal: "Engineering Nanoparticles for Biomedical Applications (Wiley, book chapter)",
-    year: "2026",
-    authors: ["Miteshkumar Moirangthem", "Kush Kumar", "Santosh Kumar Meena"],
-    link: "https://onlinelibrary.wiley.com/doi/abs/10.1002/9783527844791.ch11",
-    toc: "/images/toc/toc-4.png",
-  },
-  {
-    title: "Investigating the Design of ssPalmO-Derived Lipid Nanoparticles for mRNA Delivery Applications Using Molecular Dynamics Simulations",
-    journal: "ACS Omega",
-    year: "2025",
-    authors: ["Anjana Barange", "Meitram Niraj Luwang", "Santosh Kumar Meena"],
-    link: "https://pubs.acs.org/acsodf/article/10/50/61256/3660292",
-    acknowledged: true,
-    toc: "/images/toc/toc-5.png",
-  },
-  {
-    title: "Engineering Nanoparticles for Biomedical Applications: From Theory to Experiments and Modeling",
-    journal: "Wiley (edited volume)",
-    year: "2025",
-    authors: ["Sulalit Bandyopadhyay"],
-    link: "https://doi.org/10.1002/9783527844791",
-    edited: true,
-  },
-  {
-    title: "Investigating the Multifunctional Coating Design for Metal Surfaces: Insights from Molecular Dynamics Simulations",
-    journal: "ACS Omega",
-    year: "2025",
-    authors: ["Miteshkumar Moirangthem", "Kush Kumar", "Lagan Dhanda", "Santosh Kumar Meena"],
-    link: "https://pubs.acs.org/acsodf/article/10/41/48900/3657189",
-    toc: "/images/toc/toc-6.png",
-  },
-  {
-    title: "Unlocking Long Life Aqueous Zinc-Sulfur Rechargeable Battery Derived from Zinc Waste Powering 30 LEDs",
-    journal: "Advanced Energy Materials",
-    year: "2025",
-    authors: [
-      "Shivangi Mehta",
-      "Man Singh",
-      "Kalpana Garg",
-      "Rashmi Nidhi Mishra",
-      "Kush Kumar",
-      "Miteshkumar Moirangthem",
-      "Santosh Kumar Meena",
-      "Tharamani C. Nagaiah",
-    ],
-    link: "https://doi.org/10.1002/aenm.202501214",
-    toc: "/images/toc/toc-7.jpg",
-  },
-  {
-    title:
-      "Supramolecular Gels from Sulfonic Acid-Containing Two-Component Gelators: Molecular Dynamics Simulation, Dye Absorption and Multianalyte Sensing Studies",
-    journal: "Langmuir",
-    year: "2025",
-    authors: [
-      "Ayekpam Thoungamba Meitei",
-      "Miteshkumar Moirangthem",
-      "Ningombam Yaiphaba",
-      "Santosh Kumar Meena",
-      "Rajkumar Sunil Singh",
-    ],
-    link: "https://doi.org/10.1021/acs.langmuir.5c01976",
-    toc: "/images/toc/toc-8.png",
-  },
-];
+// Publications live in src/data/research.json. New papers and citation counts are synced from Google
+// Scholar by scripts/sync-research.mjs; entries already in the file are never overwritten, so titles,
+// journal names, TOC images and the `acknowledged` / `edited` flags can be edited there by hand.
+const publications: Publication[] = researchData.publications;
 
 const AUTHOR_NAME = "Miteshkumar Moirangthem";
 
