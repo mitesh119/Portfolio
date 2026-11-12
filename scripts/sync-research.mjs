@@ -97,7 +97,14 @@ async function getJson(url, what) {
 // ---------------------------------------------------------------- Google Scholar via SerpApi
 
 function serpApi(params) {
-  const query = new URLSearchParams({ engine: "google_scholar_author", hl: "en", ...params, api_key: SERPAPI_KEY });
+  // no_cache: SerpApi otherwise replays a result up to an hour old, which misses a just-added paper.
+  const query = new URLSearchParams({
+    engine: "google_scholar_author",
+    hl: "en",
+    no_cache: "true",
+    ...params,
+    api_key: SERPAPI_KEY,
+  });
   return getJson(`https://serpapi.com/search.json?${query}`, "SerpApi");
 }
 

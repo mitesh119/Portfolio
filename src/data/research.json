@@ -1,14 +1,15 @@
 {
   "scholar": {
     "authorId": "6Nt1fYcAAAAJ",
-    "syncedAt": null,
+    "syncedAt": "2026-11-12",
     "totalCitations": 44,
     "citationsPerYear": {
       "2023": 0,
       "2024": 0,
       "2025": 5,
       "2026": 39
-    }
+    },
+    "hIndex": 3
   },
   "ignoredTitles": [],
   "publications": [
@@ -21,7 +22,9 @@
         "Miteshkumar Moirangthem",
         "Santosh Kumar Meena"
       ],
-      "link": "https://doi.org/10.26434/chemrxiv.15011622"
+      "link": "https://doi.org/10.26434/chemrxiv.15011622",
+      "scholarId": "6Nt1fYcAAAAJ:M3ejUd6NZC8C",
+      "citations": 0
     },
     {
       "title": "Origin of Chirality in Nanobipyramids",
@@ -37,7 +40,9 @@
         "Santosh Kumar Meena"
       ],
       "link": "https://doi.org/10.1002/smll.76340",
-      "acknowledged": true
+      "acknowledged": true,
+      "scholarId": "6Nt1fYcAAAAJ:qxL8FJ1GzNcC",
+      "citations": 0
     },
     {
       "title": "Decoding Membrane Biophysics for Nucleic Acid Delivery: Bridging Bilayer Simulations and Lipid Nanoparticle Functionality",
@@ -48,7 +53,9 @@
         "Miteshkumar Moirangthem",
         "Santosh Kumar Meena"
       ],
-      "link": "https://doi.org/10.26434/chemrxiv.15008480"
+      "link": "https://doi.org/10.26434/chemrxiv.15008480",
+      "scholarId": "6Nt1fYcAAAAJ:Zph67rFs4hoC",
+      "citations": 0
     },
     {
       "title": "Unit-Cell Molecular Dynamics Framework for Cross-Linked Hydrogels: Linking Cross-Link Density, Hydration Shells, and Swelling",
@@ -60,7 +67,9 @@
         "Karthik Pushpavanam",
         "Santosh Kumar Meena"
       ],
-      "link": "https://doi.org/10.26434/chemrxiv.15008483"
+      "link": "https://doi.org/10.26434/chemrxiv.15008483",
+      "scholarId": "6Nt1fYcAAAAJ:KlAtU1dfN6UC",
+      "citations": 0
     },
     {
       "title": "Tailoring the Fusogenic Properties of cis-ssPalmO-phe Based Lipid Nanoparticles for mRNA Delivery",
@@ -72,7 +81,9 @@
         "Meitram Niraj Luwang",
         "Santosh Kumar Meena"
       ],
-      "link": "https://doi.org/10.26434/chemrxiv.15008485"
+      "link": "https://doi.org/10.26434/chemrxiv.15008485",
+      "scholarId": "6Nt1fYcAAAAJ:kNdYIx-mwKoC",
+      "citations": 0
     },
     {
       "title": "Facet Selective Adsorption and Mobility of Anthracene Based Nanocars on Gold Surfaces",
@@ -83,7 +94,9 @@
         "Miteshkumar Moirangthem",
         "Santosh Kumar Meena"
       ],
-      "link": "https://doi.org/10.26434/chemrxiv.15008484"
+      "link": "https://doi.org/10.26434/chemrxiv.15008484",
+      "scholarId": "6Nt1fYcAAAAJ:3fE2CSJIrl8C",
+      "citations": 0
     },
     {
       "title": "Integrated Machine Learning and Molecular Dynamics for Functional Nanoparticle Design: Synthesis, Characterization, Force-Field Development, and Property Prediction",
@@ -97,7 +110,9 @@
         "Santosh Kumar Meena"
       ],
       "link": "https://doi.org/10.1021/acs.langmuir.5c05632",
-      "toc": "/images/toc/toc-1.png"
+      "toc": "/images/toc/toc-1.png",
+      "scholarId": "6Nt1fYcAAAAJ:hqOjcs7Dif8C",
+      "citations": 2
     },
     {
       "title": "From Crystallites to Columns: Hierarchical Zn/Ni Bimetallic MOF-Biopolymer Composite Beads as High-Capacity Adsorbents for 17β-Estradiol in Water",
@@ -112,7 +127,9 @@
         "Sarang P. Gumfekar"
       ],
       "link": "https://www.sciencedirect.com/science/article/pii/S2666821126002048",
-      "toc": "/images/toc/toc-2.png"
+      "toc": "/images/toc/toc-2.png",
+      "scholarId": "6Nt1fYcAAAAJ:roLk4NBRz8UC",
+      "citations": 1
     },
     {
       "title": "Novel Copper-Thioproline Complex as an Efficient Catalyst for Knoevenagel Condensation in Green Solvent: DFT and Catalytic Activity Study",
@@ -128,7 +145,9 @@
         "Keisham Surjit Singh"
       ],
       "link": "https://doi.org/10.1002/slct.202506138",
-      "toc": "/images/toc/toc-3.png"
+      "toc": "/images/toc/toc-3.png",
+      "scholarId": "6Nt1fYcAAAAJ:LkGwnXOMwfcC",
+      "citations": 0
     },
     {
       "title": "Molecular Dynamics (MD)",
@@ -140,7 +159,9 @@
         "Santosh Kumar Meena"
       ],
       "link": "https://onlinelibrary.wiley.com/doi/abs/10.1002/9783527844791.ch11",
-      "toc": "/images/toc/toc-4.png"
+      "toc": "/images/toc/toc-4.png",
+      "scholarId": "6Nt1fYcAAAAJ:YsMSGLbcyi4C",
+      "citations": 1
     },
     {
       "title": "Investigating the Design of ssPalmO-Derived Lipid Nanoparticles for mRNA Delivery Applications Using Molecular Dynamics Simulations",
@@ -153,7 +174,9 @@
       ],
       "link": "https://pubs.acs.org/acsodf/article/10/50/61256/3660292",
       "acknowledged": true,
-      "toc": "/images/toc/toc-5.png"
+      "toc": "/images/toc/toc-5.png",
+      "scholarId": "6Nt1fYcAAAAJ:eQOLeE2rZwMC",
+      "citations": 3
     },
     {
       "title": "Engineering Nanoparticles for Biomedical Applications: From Theory to Experiments and Modeling",
@@ -163,7 +186,9 @@
         "Sulalit Bandyopadhyay"
       ],
       "link": "https://doi.org/10.1002/9783527844791",
-      "edited": true
+      "edited": true,
+      "scholarId": "6Nt1fYcAAAAJ:MXK_kJrjxJIC",
+      "citations": 0
     },
     {
       "title": "Investigating the Multifunctional Coating Design for Metal Surfaces: Insights from Molecular Dynamics Simulations",
@@ -176,7 +201,9 @@
         "Santosh Kumar Meena"
       ],
       "link": "https://pubs.acs.org/acsodf/article/10/41/48900/3657189",
-      "toc": "/images/toc/toc-6.png"
+      "toc": "/images/toc/toc-6.png",
+      "scholarId": "6Nt1fYcAAAAJ:W7OEmFMy1HYC",
+      "citations": 8
     },
     {
       "title": "Unlocking Long Life Aqueous Zinc-Sulfur Rechargeable Battery Derived from Zinc Waste Powering 30 LEDs",
@@ -193,7 +220,9 @@
         "Tharamani C. Nagaiah"
       ],
       "link": "https://doi.org/10.1002/aenm.202501214",
-      "toc": "/images/toc/toc-7.jpg"
+      "toc": "/images/toc/toc-7.jpg",
+      "scholarId": "6Nt1fYcAAAAJ:UeHWp8X0CEIC",
+      "citations": 21
     },
     {
       "title": "Supramolecular Gels from Sulfonic Acid-Containing Two-Component Gelators: Molecular Dynamics Simulation, Dye Absorption and Multianalyte Sensing Studies",
@@ -207,7 +236,9 @@
         "Rajkumar Sunil Singh"
       ],
       "link": "https://doi.org/10.1021/acs.langmuir.5c01976",
-      "toc": "/images/toc/toc-8.png"
+      "toc": "/images/toc/toc-8.png",
+      "scholarId": "6Nt1fYcAAAAJ:Tyk-4Ss8FVUC",
+      "citations": 8
     }
   ],
   "institutions": [
