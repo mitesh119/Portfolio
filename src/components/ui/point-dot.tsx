@@ -6,7 +6,7 @@
 export function PointDot() {
   return (
     <span className="relative mt-1.5 flex h-2 w-2 shrink-0">
-      <span className="absolute inset-0 rounded-full bg-red-600 transition-all duration-300 ease-out group-hover:scale-[1.8] group-hover:shadow-[0_0_10px_3px_rgba(220,38,38,0.7)] dark:bg-red-500" />
+      <span className="absolute inset-0 rounded-full bg-primary transition-all duration-300 ease-out group-hover:scale-[1.6] group-hover:shadow-[0_0_0_3px_color-mix(in_oklab,var(--primary)_22%,transparent)]" />
     </span>
   );
 }

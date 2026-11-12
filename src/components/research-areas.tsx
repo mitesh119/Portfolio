@@ -270,7 +270,7 @@ const researchTopics: ResearchArea[] = [
 ];
 
 const cardHover =
-  "transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_30px_6px_rgba(59,130,246,0.3)]";
+  "lift hover:-translate-y-1";
 
 export function ResearchTopics() {
   return (
@@ -318,7 +318,7 @@ export function Publications() {
               href={pub.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="block h-32 w-32 shrink-0 overflow-hidden rounded-2xl border border-border shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-[0_0_24px_8px_rgba(59,130,246,0.3)] md:h-36 md:w-36"
+              className="block h-32 w-32 shrink-0 overflow-hidden rounded-2xl border border-border shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-lg md:h-36 md:w-36"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={pub.toc} alt={pub.title} title={pub.title} className="h-full w-full object-cover" />
@@ -336,7 +336,7 @@ export function Publications() {
                 href={pub.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-foreground underline decoration-foreground/30 underline-offset-2 transition-colors hover:text-blue-500 hover:decoration-blue-500 dark:hover:text-blue-400 dark:hover:decoration-blue-400"
+                className="text-foreground underline decoration-foreground/30 underline-offset-2 transition-colors hover:text-primary hover:decoration-primary"
               >
                 {pub.title}
               </a>
@@ -348,7 +348,7 @@ export function Publications() {
                     <span
                       className={
                         author === "Miteshkumar Moirangthem"
-                          ? " text-blue-500 dark:text-blue-400"
+                          ? "font-medium text-primary"
                           : undefined
                       }
                     >
@@ -360,7 +360,7 @@ export function Publications() {
                 {pub.acknowledged && (
                   <>
                     <span className="text-foreground/50"> · Acknowledged: </span>
-                    <span className="text-blue-500 dark:text-blue-400">Miteshkumar Moirangthem</span>
+                    <span className="font-medium text-primary">Miteshkumar Moirangthem</span>
                   </>
                 )}
               </span>
@@ -378,7 +378,7 @@ function ImageTileGrid({ tiles }: { tiles: { slug: string; title: string }[] }) 
       {tiles.map((tile) => (
         <div
           key={tile.slug}
-          className="glass group relative rounded-2xl text-center transition-shadow duration-300 hover:z-20 hover:shadow-[0_10px_40px_rgba(59,130,246,0.4)]"
+          className="glass group relative rounded-2xl text-center lift hover:z-20"
         >
           <div className="relative z-10 overflow-visible rounded-t-2xl">
             <TimelineImageSlot

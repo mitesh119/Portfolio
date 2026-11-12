@@ -85,14 +85,14 @@ function DockTile({
           <motion.span
             layoutId="dock-active"
             transition={{ type: "spring", stiffness: 380, damping: 32 }}
-            className="absolute inset-0 rounded-xl bg-current/12 ring-1 ring-current/30 shadow-[0_0_20px_-6px_currentColor]"
+            className="absolute inset-0 rounded-xl bg-current/12 ring-1 ring-current/25"
           />
         )}
         <Icon className="relative h-[56%] w-[56%]" strokeWidth={1.8} />
       </motion.button>
       <span
         className={cn(
-          "mt-0.5 whitespace-nowrap text-[8px] uppercase tracking-normal transition-colors sm:text-[9px] sm:tracking-[0.06em]",
+          "mt-0.5 whitespace-nowrap text-[9px] font-medium uppercase tracking-normal transition-colors sm:text-[10px] sm:tracking-[0.06em]",
           active ? color : "text-foreground/55",
         )}
       >
@@ -184,7 +184,7 @@ export function SectionDock<T extends string>({
                 mouseX={mouseX}
                 label="Contact"
                 icon={PiEnvelopeSimpleDuotone}
-                color="text-emerald-500 dark:text-emerald-400"
+                color="text-primary"
                 onClick={() => {
                   onContact();
                   setOpen(false);
@@ -203,7 +203,7 @@ export function SectionDock<T extends string>({
               exit={{ opacity: 0, scale: 0.8 }}
               whileTap={{ scale: 0.92 }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="glass pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full text-blue-500 dark:text-blue-400"
+              className="glass pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full text-primary"
             >
               <PiListDuotone className="h-5 w-5" />
             </motion.button>
