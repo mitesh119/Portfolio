@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion } from "framer-motion";
-import { PiArrowSquareOutDuotone, PiFunnelSimpleDuotone, PiQuotesDuotone } from "react-icons/pi";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { PiArrowSquareOutDuotone, PiFunnelSimpleDuotone, PiMagnifyingGlassDuotone, PiQuotesDuotone } from "react-icons/pi";
 import { TimelineImageSlot } from "@/components/ui/timeline-image-slot";
 import { PointDot } from "@/components/ui/point-dot";
 import researchData from "@/data/research.json";
@@ -69,6 +69,9 @@ const publicationsByYear = sortedPublications.reduce<{ year: string; pubs: Publi
   else groups.push({ year: pub.year, pubs: [pub] });
   return groups;
 }, []);
+
+// Each paper keeps one number (1 = newest) whatever the year filter or search currently shows.
+const publicationNumber = new Map(sortedPublications.map((pub, i) => [pub.title, i + 1]));
 
 // Doubled for a seamless marquee loop.
 const tocPubs = sortedPublications.filter((pub) => pub.toc);
@@ -156,22 +159,21 @@ export function ResearchTopics() {
 const detailChip =
   "inline-flex items-center gap-1 rounded-full border border-foreground/12 bg-foreground/[0.03] px-2 py-0.5 text-[10px] font-medium text-foreground/70";
 
+const COLLAPSED_AUTHORS = 4;
+
 function PublicationChips({ pub }: { pub: Publication }) {
-  const isPreprint = /preprint/i.test(pub.journal);
+  // The journal name already says "(preprint)" / "(edited volume)" for those, so no second chip for them.
   const hasDoi = /doi/i.test(pub.link);
-  const hasAny = Boolean(pub.citations) || isPreprint || pub.edited || hasDoi;
-  if (!hasAny) return null;
+  if (!pub.citations && !hasDoi) return null;
 
   return (
-    <span className="mt-2 flex flex-wrap items-center gap-1.5">
+    <span className="flex flex-wrap items-center gap-1.5">
       {pub.citations ? (
         <span className={detailChip} title="Citations on Google Scholar">
           <PiQuotesDuotone className="h-3 w-3" />
           {pub.citations} {pub.citations === 1 ? "citation" : "citations"}
         </span>
       ) : null}
-      {isPreprint && <span className={detailChip}>Preprint</span>}
-      {pub.edited && <span className={detailChip}>Edited volume</span>}
       {hasDoi && (
         <a
           href={pub.link}
@@ -187,10 +189,108 @@ function PublicationChips({ pub }: { pub: Publication }) {
   );
 }
 
+/** The author list, long ones collapsed to the first few (always keeping me in view) with a "+N more" toggle. */
+function AuthorLine({ pub }: { pub: Publication }) {
+  const [open, setOpen] = useState(false);
+  const total = pub.authors.length;
+  const visible = pub.authors
+    .map((author, index) => ({ author, index }))
+    .filter(({ author, index }) => open || index < COLLAPSED_AUTHORS || author === AUTHOR_NAME);
+  const hidden = total - visible.length;
+
+  return (
+    <p className="text-xs leading-relaxed text-foreground/65">
+      {visible.map(({ author }, i) => (
+        <span key={author}>
+          <span className={author === AUTHOR_NAME ? "font-semibold text-foreground" : undefined}>{author}</span>
+          {i < visible.length - 1 || hidden > 0 ? ", " : ""}
+        </span>
+      ))}
+      {hidden > 0 && (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="font-medium text-[var(--year-color)] underline-offset-2 hover:underline"
+        >
+          +{hidden} more
+        </button>
+      )}
+      {open && total > COLLAPSED_AUTHORS + 1 && (
+        <button
+          type="button"
+          onClick={() => setOpen(false)}
+          className="ml-1.5 font-medium text-foreground/50 underline-offset-2 hover:underline"
+        >
+          show less
+        </button>
+      )}
+      {pub.acknowledged && (
+        <>
+          <span className="text-foreground/50"> · Acknowledged: </span>
+          <span className="font-semibold text-foreground">{AUTHOR_NAME}</span>
+        </>
+      )}
+    </p>
+  );
+}
+
+function PublicationCard({ pub, index, number }: { pub: Publication; index: number; number: number }) {
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <motion.li
+      initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "0px 0px -40px 0px" }}
+      transition={{ duration: 0.4, delay: Math.min(index, 4) * 0.05 }}
+      className="py-4 first:pt-1"
+    >
+      <div className="flex gap-3">
+      <span aria-hidden className="w-7 shrink-0 pt-0.5 text-right font-mono text-sm font-medium tabular-nums text-[var(--year-color)]">
+        {number}.
+      </span>
+      <div className="min-w-0 flex-1 space-y-1.5">
+        <h4 className="font-heading text-[0.95rem] leading-snug text-foreground md:text-base">
+          <a
+            href={pub.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-[var(--year-color)]"
+          >
+            {pub.title}
+          </a>
+        </h4>
+        <p className="text-sm">
+          <span className="font-semibold text-orange-600 dark:text-orange-400">{pub.journal}</span>
+          <span className="text-foreground/60">, {pub.year}</span>
+        </p>
+        <AuthorLine pub={pub} />
+        <PublicationChips pub={pub} />
+      </div>
+      </div>
+    </motion.li>
+  );
+}
+
+function matchesQuery(pub: Publication, query: string) {
+  if (!query) return true;
+  const haystack = `${pub.title} ${pub.journal} ${pub.authors.join(" ")}`.toLowerCase();
+  return query
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+    .every((word) => haystack.includes(word));
+}
+
 export function Publications() {
   const [yearFilter, setYearFilter] = useState<string>("all");
-  const visibleGroups =
-    yearFilter === "all" ? publicationsByYear : publicationsByYear.filter((group) => group.year === yearFilter);
+  const [query, setQuery] = useState("");
+
+  const visibleGroups = publicationsByYear
+    .filter((group) => yearFilter === "all" || group.year === yearFilter)
+    .map((group) => ({ ...group, pubs: group.pubs.filter((pub) => matchesQuery(pub, query.trim())) }))
+    .filter((group) => group.pubs.length > 0);
+  const shown = visibleGroups.reduce((sum, group) => sum + group.pubs.length, 0);
 
   return (
     <>
@@ -198,7 +298,7 @@ export function Publications() {
         className="relative overflow-hidden"
         style={{ maskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)" }}
       >
-        <div className="flex w-max animate-[marquee_32s_linear_infinite] items-center gap-5 py-2 hover:[animation-play-state:paused]">
+        <div className="flex w-max animate-[marquee_40s_linear_infinite] items-center gap-3 py-1.5 hover:[animation-play-state:paused]">
           {tocTrack.map((pub, i) => (
             <a
               key={`${pub.title}-${i}`}
@@ -206,7 +306,7 @@ export function Publications() {
               target="_blank"
               rel="noopener noreferrer"
               style={yearColorClasses(pub.year).style}
-              className={`${yearColorClasses(pub.year).className} block h-32 w-32 shrink-0 overflow-hidden rounded-2xl border-2 border-[color-mix(in_oklab,var(--year-color)_55%,transparent)] shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-lg md:h-36 md:w-36`}
+              className={`${yearColorClasses(pub.year).className} block h-20 w-20 shrink-0 overflow-hidden rounded-xl border-2 border-[color-mix(in_oklab,var(--year-color)_55%,transparent)] shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-lg md:h-24 md:w-24`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={pub.toc} alt={pub.title} title={pub.title} className="h-full w-full object-cover" />
@@ -215,95 +315,75 @@ export function Publications() {
         </div>
       </div>
 
-      <div role="group" aria-label="Filter publications by year" className="mt-7 flex flex-wrap items-center gap-2">
-        <PiFunnelSimpleDuotone aria-hidden className="h-4 w-4 text-foreground/50" />
-        {[{ year: "all", count: sortedPublications.length }, ...publicationsByYear.map((g) => ({ year: g.year, count: g.pubs.length }))].map(
-          ({ year, count }) => {
-            const active = yearFilter === year;
-            const color = year === "all" ? null : yearColorClasses(year);
-            return (
-              <button
-                key={year}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setYearFilter(year)}
-                style={color?.style}
-                className={`${color?.className ?? ""} rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
-                  active
-                    ? year === "all"
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-[var(--year-color)] bg-[color-mix(in_oklab,var(--year-color)_16%,transparent)] text-[var(--year-color)]"
-                    : "border-foreground/15 text-foreground/70 hover:border-foreground/30 hover:text-foreground"
-                }`}
-              >
-                {year === "all" ? "All" : year} <span className="opacity-60">{count}</span>
-              </button>
-            );
-          }
-        )}
+      <div className="mt-6 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div role="group" aria-label="Filter publications by year" className="flex flex-wrap items-center gap-2">
+          <PiFunnelSimpleDuotone aria-hidden className="h-4 w-4 text-foreground/50" />
+          {[{ year: "all", count: sortedPublications.length }, ...publicationsByYear.map((g) => ({ year: g.year, count: g.pubs.length }))].map(
+            ({ year, count }) => {
+              const active = yearFilter === year;
+              const color = year === "all" ? null : yearColorClasses(year);
+              return (
+                <button
+                  key={year}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setYearFilter(year)}
+                  style={color?.style}
+                  className={`${color?.className ?? ""} rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                    active
+                      ? year === "all"
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-[var(--year-color)] bg-[color-mix(in_oklab,var(--year-color)_16%,transparent)] text-[var(--year-color)]"
+                      : "border-foreground/15 text-foreground/70 hover:border-foreground/30 hover:text-foreground"
+                  }`}
+                >
+                  {year === "all" ? "All" : year} <span className="opacity-60">{count}</span>
+                </button>
+              );
+            }
+          )}
+        </div>
+
+        <label className="relative block md:w-64">
+          <span className="sr-only">Search publications by title, journal or author</span>
+          <PiMagnifyingGlassDuotone aria-hidden className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground/50" />
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search title, journal, author"
+            className="w-full rounded-full border border-foreground/15 bg-transparent py-1.5 pl-9 pr-3 text-sm text-foreground outline-none transition-colors placeholder:text-foreground/45 focus:border-primary"
+          />
+        </label>
       </div>
 
-      <div className="mt-6 space-y-8">
+      <p className="mt-3 text-xs text-foreground/55" aria-live="polite">
+        Showing {shown} of {sortedPublications.length}
+      </p>
+
+      <div className="mt-4 space-y-7">
         {visibleGroups.map(({ year, pubs }) => {
           const color = yearColorClasses(year);
           return (
             <section key={year} style={color.style} className={color.className} aria-label={`Publications from ${year}`}>
-              <div className="mb-4 flex items-center gap-3">
-                <span className="rounded-full border border-[color-mix(in_oklab,var(--year-color)_40%,transparent)] bg-[color-mix(in_oklab,var(--year-color)_14%,transparent)] px-3 py-0.5 font-heading text-sm font-medium text-[var(--year-color)]">
-                  {year}
-                </span>
+              <div className="sticky top-24 z-10 mb-3 flex items-center gap-3 rounded-xl bg-[color-mix(in_oklab,var(--background)_94%,transparent)] px-2 py-1.5 backdrop-blur-md md:top-28">
+                <span className="font-heading text-xl text-[var(--year-color)]">{year}</span>
                 <span className="text-xs text-foreground/60">
                   {pubs.length} {pubs.length === 1 ? "publication" : "publications"}
                 </span>
-                <span aria-hidden className="h-px flex-1 bg-[color-mix(in_oklab,var(--year-color)_30%,transparent)]" />
+                <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-[var(--year-color)] to-transparent opacity-50" />
               </div>
-              <ul className="space-y-5 border-l-2 border-[color-mix(in_oklab,var(--year-color)_35%,transparent)] pl-4">
-                {pubs.map((pub) => (
-                  <li key={pub.title} className="group flex gap-3 text-sm leading-relaxed">
-                    <PointDot className="[--primary:var(--year-color)]" />
-                    <span>
-                      <a
-                        href={pub.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-foreground underline decoration-foreground/30 underline-offset-2 transition-colors hover:text-[var(--year-color)] hover:decoration-[var(--year-color)]"
-                      >
-                        {pub.title}
-                      </a>
-                      <span className="text-foreground/75"> — </span>
-                      <span className="font-semibold text-orange-600 dark:text-orange-400">{pub.journal}</span>
-                      <span className="text-foreground/75">, {pub.year}</span>
-                      <br />
-                      <span className="text-xs text-foreground/70">
-                        {pub.authors.map((author, i) => (
-                          <span key={author}>
-                            <span
-                              className={
-                                author === "Miteshkumar Moirangthem"
-                                  ? "font-medium text-primary"
-                                  : undefined
-                              }
-                            >
-                              {author}
-                            </span>
-                            {i < pub.authors.length - 1 && ", "}
-                          </span>
-                        ))}
-                        {pub.acknowledged && (
-                          <>
-                            <span className="text-foreground/50"> · Acknowledged: </span>
-                            <span className="font-medium text-primary">Miteshkumar Moirangthem</span>
-                          </>
-                        )}
-                      </span>
-                      <PublicationChips pub={pub} />
-                    </span>
-                  </li>
+              <ol className="divide-y divide-border">
+                {pubs.map((pub, index) => (
+                  <PublicationCard key={pub.title} pub={pub} index={index} number={publicationNumber.get(pub.title) ?? 0} />
                 ))}
-              </ul>
+              </ol>
             </section>
           );
         })}
+        {visibleGroups.length === 0 && (
+          <p className="py-8 text-center text-sm text-foreground/60">No publications match your search.</p>
+        )}
       </div>
     </>
   );
