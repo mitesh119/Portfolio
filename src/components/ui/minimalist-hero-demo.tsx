@@ -9,7 +9,7 @@ import { CredibilityBadges, RotatingFocus, StatsStrip } from '@/components/hero-
 const MinimalistHeroDemo = ({ onContact }: { onContact: () => void }) => {
   return (
     <MinimalistHero
-      imageSrc="/images/profile/hero-icmst-enhanced.jpg"
+      imageSrc="/images/profile/hero-portrait-shoulders.jpg"
       imageAlt="Portrait of Miteshkumar Moirangthem"
       tagline={
         <>
