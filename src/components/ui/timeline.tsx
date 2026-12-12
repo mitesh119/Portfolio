@@ -7,12 +7,13 @@ import {
   PiBriefcaseDuotone,
   PiChalkboardTeacherDuotone,
   PiGraduationCapDuotone,
+  PiMicrophoneStageDuotone,
   PiPersonSimpleRunDuotone,
   PiTrophyDuotone,
 } from "react-icons/pi";
 import { CollapsibleSection } from "@/components/ui/collapsible-section";
 
-export type TimelineKind = "award" | "education" | "role" | "training" | "sport";
+export type TimelineKind = "award" | "talk" | "education" | "role" | "training" | "sport";
 
 export interface TimelineItem {
   kind: TimelineKind;
@@ -28,6 +29,7 @@ export interface TimelineEntry {
 
 const kinds: Record<TimelineKind, { icon: IconType; label: string; color: string }> = {
   award: { icon: PiTrophyDuotone, label: "Award", color: "text-amber-500 dark:text-amber-400" },
+  talk: { icon: PiMicrophoneStageDuotone, label: "Talk", color: "text-sky-500 dark:text-sky-400" },
   education: {
     icon: PiGraduationCapDuotone,
     label: "Education",

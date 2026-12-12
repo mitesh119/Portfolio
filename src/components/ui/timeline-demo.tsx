@@ -8,6 +8,10 @@ const data: TimelineEntry[] = [
       "The coating work took the biggest stage yet this year, earning a national presentation and a spot among the semi-finalists at Asian Paints.",
     items: [
       {
+        kind: "talk",
+        text: "Contributory lecture on the molecular mechanism of polymeric hydrogel formation — ICMST 2026, IIST Kerala, India (19–22 November)",
+      },
+      {
         kind: "award",
         text: "Best Oral Presentation — ICCMR-2026, Nagaland University, on multifunctional coating design for metal surfaces",
       },

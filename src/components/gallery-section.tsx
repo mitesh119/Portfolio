@@ -4,6 +4,8 @@ import { ThreeDPhotoCarousel, type CarouselImage } from "@/components/ui/3d-caro
 
 const images: CarouselImage[] = [
   { src: "/images/gallery/bio-portrait.jpg", alt: "Miteshkumar Moirangthem, portrait" },
+  { src: "/images/gallery/icmst-1.jpg", alt: "At ICMST 2026, IIST Kerala" },
+  { src: "/images/gallery/icmst-2.jpg", alt: "On the IIST campus during ICMST 2026" },
   { src: "/images/gallery/event-2.jpg", alt: "Best Oral Presentation, ICCMR-2026" },
   { src: "/images/gallery/event-6.jpg", alt: "Inter IIT hockey trophy" },
   { src: "/images/gallery/event-11.jpg", alt: "Asian Paints Alchemy Conclave 2025" },
