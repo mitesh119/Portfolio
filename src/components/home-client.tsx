@@ -10,14 +10,17 @@ import { SiteFooter } from "@/components/site-footer";
 import { WorkSection } from "@/components/sections/work-section";
 import { AboutSection } from "@/components/sections/about-section";
 import { NimbusMDSection } from "@/components/sections/nimbusmd-section";
+import { SITE_NAME } from "@/lib/site";
 
 type SectionId = "home" | "work" | "nimbusmd";
 
 const sections: DockSection<SectionId>[] = [
-  { id: "home", label: "Home", icon: PiHouseDuotone, color: "text-blue-500 dark:text-blue-400" },
-  { id: "work", label: "Work", icon: PiFlaskDuotone, color: "text-violet-500 dark:text-violet-400" },
+  { id: "home", label: "Home", icon: PiHouseDuotone, color: "text-primary" },
+  { id: "work", label: "Work", icon: PiFlaskDuotone, color: "text-primary" },
   { id: "nimbusmd", label: "NimbusMD", icon: NimbusMark, color: "text-[#0E2A47] dark:text-white" },
 ];
+
+const SITE_TITLE = `${SITE_NAME} | Molecular Dynamics & Computational Chemistry`;
 
 const order = sections.map((s) => s.id);
 const DEFAULT_SECTION: SectionId = "home";
@@ -98,8 +101,15 @@ export function HomeClient() {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, [show]);
 
+  // Each view gets its own tab title, so history entries and bookmarks are distinguishable.
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
+    const label = sections.find((s) => s.id === view.id)?.label;
+    document.title =
+      view.id === DEFAULT_SECTION || !label ? SITE_TITLE : `${label} | ${SITE_NAME}`;
+  }, [view.id]);
+
+  useEffect(() => {
+    const onKey =(e: KeyboardEvent) => {
       if (contactOpen || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       const target = e.target as HTMLElement | null;
       if (target?.closest("input, textarea, select, [contenteditable='true']")) return;
@@ -130,7 +140,7 @@ export function HomeClient() {
             exit="exit"
           >
             {view.id === "work" && <WorkSection />}
-            {view.id === "home" && <AboutSection />}
+            {view.id === "home" && <AboutSection onContact={() => setContactOpen(true)} />}
             {view.id === "nimbusmd" && <NimbusMDSection onContact={() => setContactOpen(true)} />}
           </motion.div>
         </AnimatePresence>

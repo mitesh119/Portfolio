@@ -1,0 +1,46 @@
+name: Sync research data
+
+# Pulls the latest publications and citation counts from Google Scholar once a
+# week and commits src/data/research.json when something changed. The commit
+# lands on main, so Vercel redeploys the site on its own.
+
+on:
+  schedule:
+    - cron: "30 2 * * 1" # Mondays, 08:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-research
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Sync from Google Scholar
+        run: node scripts/sync-research.mjs
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- src/data/research.json; then
+            echo "No changes."
+            exit 0
+          fi
+          # Vercel only deploys commits whose author is linked to the connected GitHub account.
+          git config user.name "Miteshkumar Moirangthem"
+          git config user.email "miteshkumarmoirangthem@gmail.com"
+          git add src/data/research.json
+          git commit -m "Sync research data from Google Scholar"
+          git push

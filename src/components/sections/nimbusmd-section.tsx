@@ -20,19 +20,19 @@ export const NIMBUS_WEBSITE = "https://nimbusmd.co.in";
 const offerings = [
   {
     icon: PiFlaskDuotone,
-    color: "text-violet-500 dark:text-violet-400",
+    color: "text-primary",
     title: "Simulation services",
     body: "Computational chemistry services for industry and research groups: nanoparticles, protective coatings, hydrogels, and water and interfacial behaviour, from system setup to analysis.",
   },
   {
     icon: PiStackDuotone,
-    color: "text-blue-500 dark:text-blue-400",
+    color: "text-primary",
     title: "Software & platform",
     body: "Tooling that makes simulation workflows repeatable, so setting up, running and interpreting molecular dynamics takes less expert time.",
   },
   {
     icon: PiPillDuotone,
-    color: "text-emerald-500 dark:text-emerald-400",
+    color: "text-primary",
     title: "Research & drug discovery",
     body: "In-house research and partnerships applying simulation to drug discovery systems and molecular-scale design.",
   },

@@ -73,7 +73,22 @@ export function KineticGrid() {
       ctx.fillStyle = rawBg;
       ctx.fillRect(0, 0, width, height);
 
-      const baseColor = withAlpha(rawFg, 0.15);
+      // A soft wash of the accent colour falling from the top of the viewport.
+      const washRadius = Math.max(width, height) * 0.75;
+      const wash = ctx.createRadialGradient(
+        width / 2,
+        -height * 0.15,
+        0,
+        width / 2,
+        -height * 0.15,
+        washRadius
+      );
+      wash.addColorStop(0, withAlpha(rawAccent, 0.1));
+      wash.addColorStop(1, withAlpha(rawAccent, 0));
+      ctx.fillStyle = wash;
+      ctx.fillRect(0, 0, width, height);
+
+      const baseColor = withAlpha(rawFg, 0.1);
       const nearColor = withAlpha(rawAccent, 0.55);
 
       const cols = Math.ceil(width / SPACING) + 1;
@@ -118,7 +133,7 @@ export function KineticGrid() {
 
           const x = x0 + dx;
           const y = y0 + dy;
-          const radius = 1.1 + heat * 1.3;
+          const radius = 1 + heat * 1.3;
 
           ctx.beginPath();
           ctx.arc(x, y, radius, 0, Math.PI * 2);

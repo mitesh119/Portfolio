@@ -72,7 +72,7 @@ export function WorkSection() {
           <Publications />
 
           <div className="mt-6 flex items-center gap-3 border-t border-border pt-5 md:mt-8 md:pt-6">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-current/12 text-violet-500 dark:text-violet-400">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-current/12 text-primary">
               <PiSealCheckDuotone className="h-5 w-5" />
             </span>
             <p className="text-sm leading-relaxed text-foreground/80 md:text-base">

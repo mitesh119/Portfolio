@@ -33,7 +33,7 @@ export function CollaboratorsMarquee() {
           {track.map(({ name, src }, i) => (
             <div
               key={`${name}-${i}`}
-              className="flex h-14 w-28 shrink-0 items-center justify-center rounded-xl border border-border bg-white p-2 shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(59,130,246,0.35)] dark:border-border/60"
+              className="flex h-14 w-28 shrink-0 items-center justify-center rounded-xl border border-border bg-white p-2 shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-md dark:border-border/60"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={src} alt={name} title={name} className="h-full w-full object-contain" />

@@ -18,6 +18,10 @@ interface MinimalistHeroProps {
   overlayText: React.ReactNode;
   /** The name, shown as the page heading. */
   backgroundText?: string;
+  /** Short role / affiliation line shown between the portrait and the intro. */
+  tagline?: React.ReactNode;
+  /** Call-to-action buttons shown under the intro. */
+  actions?: React.ReactNode;
   /** CSS object-position used to centre the crop on the face. */
   imagePosition?: string;
   className?: string;
@@ -30,6 +34,8 @@ export const MinimalistHero = ({
   imageAlt,
   overlayText,
   backgroundText,
+  tagline,
+  actions,
   imagePosition = '50% 50%',
   className,
 }: MinimalistHeroProps) => {
@@ -67,7 +73,7 @@ export const MinimalistHero = ({
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: EASE, delay: 0.5 }}
-            className="pointer-events-none relative z-30 w-max max-w-none whitespace-nowrap text-center font-heading text-lg uppercase leading-tight tracking-[0.1em] text-[#ef1c1c] drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)] sm:-mb-3 sm:text-2xl sm:tracking-[0.12em] md:-mb-4 md:text-3xl md:tracking-[0.16em] lg:text-4xl"
+            className="pointer-events-none relative z-30 w-max max-w-none whitespace-nowrap text-center font-heading text-lg uppercase leading-tight tracking-[0.1em] text-foreground sm:mb-1 sm:text-2xl sm:tracking-[0.12em] md:mb-2 md:text-3xl md:tracking-[0.16em] lg:text-4xl"
           >
             {backgroundText}
           </motion.h1>
@@ -83,9 +89,9 @@ export const MinimalistHero = ({
         >
           <div
             aria-hidden
-            className="absolute -inset-8 rounded-full bg-gradient-to-br from-blue-500/35 via-violet-500/25 to-transparent blur-3xl"
+            className="absolute -inset-8 rounded-full bg-gradient-to-br from-primary/30 via-primary/10 to-transparent blur-3xl"
           />
-          <div className="relative h-full w-full overflow-hidden rounded-full shadow-[0_20px_60px_-15px_rgba(99,102,241,0.45)]">
+          <div className="relative h-full w-full overflow-hidden rounded-full ring-1 ring-foreground/10 shadow-[0_24px_60px_-20px_var(--lift-shadow)]">
             <Image
               src={imageSrc}
               alt={imageAlt}
@@ -99,6 +105,17 @@ export const MinimalistHero = ({
         </motion.div>
       </div>
 
+      {tagline && (
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.5 }}
+          className="-mb-2 text-center font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-foreground/60 sm:text-xs md:-mb-4"
+        >
+          {tagline}
+        </motion.p>
+      )}
+
       {/* Intro */}
       <motion.p
         initial={{ opacity: 0, y: 20 }}
@@ -108,6 +125,17 @@ export const MinimalistHero = ({
       >
         {overlayText}
       </motion.p>
+
+      {actions && (
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.75 }}
+          className="flex flex-wrap items-center justify-center gap-3"
+        >
+          {actions}
+        </motion.div>
+      )}
     </div>
   );
 };

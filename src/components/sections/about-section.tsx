@@ -9,10 +9,10 @@ function Hl({ children }: { children: React.ReactNode }) {
   return <span className="text-foreground">{children}</span>;
 }
 
-export function AboutSection() {
+export function AboutSection({ onContact }: { onContact: () => void }) {
   return (
     <>
-      <MinimalistHeroDemo />
+      <MinimalistHeroDemo onContact={onContact} />
 
       <div className="mx-auto w-full max-w-6xl px-5 md:px-10">
         <GlassCard className="text-center text-base leading-relaxed text-foreground/75 md:text-lg">

@@ -14,7 +14,7 @@ export function ProfileBadge() {
       <AvatarImageSlot
         src="/images/profile/avatar.jpg"
         alt="Miteshkumar Moirangthem"
-        className="h-20 w-20 border-2 border-background shadow-lg transition-all duration-300 ease-out hover:scale-125 hover:shadow-[0_0_0_4px_rgba(59,130,246,0.3),0_0_40px_14px_rgba(59,130,246,0.55)] md:h-24 md:w-24"
+        className="h-20 w-20 border-2 border-background shadow-lg transition-all duration-300 ease-out hover:scale-125 hover:shadow-[0_0_0_4px_color-mix(in_oklab,var(--primary)_25%,transparent),0_24px_50px_-20px_var(--lift-shadow)] md:h-24 md:w-24"
       />
     </motion.div>
   );

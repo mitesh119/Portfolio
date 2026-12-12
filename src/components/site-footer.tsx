@@ -3,29 +3,34 @@
 import { motion, type Variants } from "framer-motion";
 import { SiGooglescholar, SiResearchgate } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa";
+import { CONTACT_EMAIL } from "@/components/contact-modal";
 
 const socials = [
   {
     label: "Google Scholar",
     href: "https://scholar.google.com/citations?user=6Nt1fYcAAAAJ&hl=en",
     Icon: SiGooglescholar,
-    color: "text-[#4285F4]",
     rotate: -5,
   },
   {
     label: "ResearchGate",
     href: "https://www.researchgate.net/profile/Miteshkumar-Moirangthem",
     Icon: SiResearchgate,
-    color: "text-[#00B5A5] dark:text-[#00CCBB]",
     rotate: 5,
   },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/mitesh-moirangthem/",
     Icon: FaLinkedin,
-    color: "text-[#0A66C2] dark:text-[#4C9BE8]",
     rotate: -5,
   },
+];
+
+const footerLinks = [
+  { label: "Home", href: "#home" },
+  { label: "Work", href: "#work" },
+  { label: "NimbusMD", href: "#nimbusmd" },
+  { label: "Email", href: `mailto:${CONTACT_EMAIL}` },
 ];
 
 const containerVariants: Variants = {
@@ -47,9 +52,8 @@ const itemVariants: Variants = {
 
 /**
  * Animated footer — structure adapted from SolaceUI's "Animated Footer
- * Section" (solaceui.com), restyled with the site's theme tokens and its
- * established blue-glow hover language instead of the reference's plain
- * black/white hover treatment.
+ * Section" (solaceui.com), restyled with the site's theme tokens and a
+ * quiet outlined-icon treatment.
  */
 export function SiteFooter() {
   return (
@@ -61,8 +65,8 @@ export function SiteFooter() {
         variants={containerVariants}
         className="mx-auto flex w-full max-w-7xl flex-col items-center gap-6 px-8 md:px-12"
       >
-        <motion.div variants={itemVariants} className="flex items-center gap-6">
-          {socials.map(({ label, href, Icon, color, rotate }) => (
+        <motion.div variants={itemVariants} className="flex items-center gap-3">
+          {socials.map(({ label, href, Icon, rotate }) => (
             <motion.a
               key={label}
               href={href}
@@ -70,12 +74,12 @@ export function SiteFooter() {
               rel="noopener noreferrer"
               aria-label={label}
               title={label}
-              className={`${color} transition-[filter] duration-200 hover:drop-shadow-[0_0_10px_currentColor]`}
-              whileHover={{ scale: 1.2, rotate }}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-foreground/10 text-foreground/65 transition-colors duration-200 hover:border-primary/40 hover:text-primary"
+              whileHover={{ scale: 1.1, rotate }}
               whileTap={{ scale: 0.9 }}
               transition={{ type: "spring", stiffness: 400, damping: 17 }}
             >
-              <Icon size={20} />
+              <Icon size={17} />
             </motion.a>
           ))}
         </motion.div>
@@ -91,8 +95,19 @@ export function SiteFooter() {
         transition={{ ease: "linear", duration: 20 }}
       />
 
-      <div className="mx-auto mt-6 flex w-full max-w-7xl justify-center px-8 text-xs text-foreground/75 md:px-12">
+      <div className="mx-auto mt-6 flex w-full max-w-6xl flex-col items-center gap-3 px-5 text-xs text-foreground/75 sm:flex-row sm:justify-between md:px-10">
         <span>© {new Date().getFullYear()} Miteshkumar Moirangthem. All rights reserved.</span>
+        <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+          {footerLinks.map(({ label, href }) => (
+            <a
+              key={label}
+              href={href}
+              className="underline-offset-4 transition-colors hover:text-foreground hover:underline"
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
       </div>
     </footer>
   );
