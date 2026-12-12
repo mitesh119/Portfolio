@@ -44,8 +44,32 @@ export function cumulativeResearchCounts(years: number[]) {
   });
 }
 
+// Newest first. Array.sort is stable, so papers within a year keep the order they have in research.json.
+const sortedPublications = [...publications].sort((a, b) => Number(b.year) - Number(a.year));
+
+// One hue per year (oklch hue angle), so a year keeps its colour as new ones are added. Anchored on 2026 =
+// the site's blue, then walking to clearly different hues for earlier years.
+const YEAR_HUES = [264, 320, 25, 85, 160, 200];
+const NEWEST_YEAR_ANCHOR = 2026;
+
+function yearColorClasses(year: string) {
+  const offset = (((NEWEST_YEAR_ANCHOR - Number(year)) % YEAR_HUES.length) + YEAR_HUES.length) % YEAR_HUES.length;
+  return {
+    style: { "--hue": YEAR_HUES[offset] } as React.CSSProperties,
+    // --year-color: darker in light mode, lighter in dark mode, both from the same hue.
+    className: "[--year-color:oklch(0.48_0.17_var(--hue))] dark:[--year-color:oklch(0.78_0.12_var(--hue))]",
+  };
+}
+
+const publicationsByYear = sortedPublications.reduce<{ year: string; pubs: Publication[] }[]>((groups, pub) => {
+  const last = groups[groups.length - 1];
+  if (last && last.year === pub.year) last.pubs.push(pub);
+  else groups.push({ year: pub.year, pubs: [pub] });
+  return groups;
+}, []);
+
 // Doubled for a seamless marquee loop.
-const tocPubs = publications.filter((pub) => pub.toc);
+const tocPubs = sortedPublications.filter((pub) => pub.toc);
 const tocTrack = [...tocPubs, ...tocPubs];
 
 interface OngoingProject {
@@ -167,7 +191,8 @@ export function Publications() {
               href={pub.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="block h-32 w-32 shrink-0 overflow-hidden rounded-2xl border border-border shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-lg md:h-36 md:w-36"
+              style={yearColorClasses(pub.year).style}
+              className={`${yearColorClasses(pub.year).className} block h-32 w-32 shrink-0 overflow-hidden rounded-2xl border-2 border-[color-mix(in_oklab,var(--year-color)_55%,transparent)] shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-lg md:h-36 md:w-36`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={pub.toc} alt={pub.title} title={pub.title} className="h-full w-full object-cover" />
@@ -176,47 +201,65 @@ export function Publications() {
         </div>
       </div>
 
-      <ul className="mt-8 space-y-5">
-        {publications.map((pub) => (
-          <li key={pub.title} className="group flex gap-3 text-sm leading-relaxed">
-            <PointDot />
-            <span>
-              <a
-                href={pub.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-foreground underline decoration-foreground/30 underline-offset-2 transition-colors hover:text-primary hover:decoration-primary"
-              >
-                {pub.title}
-              </a>
-              <span className="text-foreground/75"> — {pub.journal}, {pub.year}</span>
-              <br />
-              <span className="text-xs text-foreground/70">
-                {pub.authors.map((author, i) => (
-                  <span key={author}>
-                    <span
-                      className={
-                        author === "Miteshkumar Moirangthem"
-                          ? "font-medium text-primary"
-                          : undefined
-                      }
-                    >
-                      {author}
+      <div className="mt-8 space-y-8">
+        {publicationsByYear.map(({ year, pubs }) => {
+          const color = yearColorClasses(year);
+          return (
+            <section key={year} style={color.style} className={color.className} aria-label={`Publications from ${year}`}>
+              <div className="mb-4 flex items-center gap-3">
+                <span className="rounded-full border border-[color-mix(in_oklab,var(--year-color)_40%,transparent)] bg-[color-mix(in_oklab,var(--year-color)_14%,transparent)] px-3 py-0.5 font-heading text-sm font-medium text-[var(--year-color)]">
+                  {year}
+                </span>
+                <span className="text-xs text-foreground/60">
+                  {pubs.length} {pubs.length === 1 ? "publication" : "publications"}
+                </span>
+                <span aria-hidden className="h-px flex-1 bg-[color-mix(in_oklab,var(--year-color)_30%,transparent)]" />
+              </div>
+              <ul className="space-y-5 border-l-2 border-[color-mix(in_oklab,var(--year-color)_35%,transparent)] pl-4">
+                {pubs.map((pub) => (
+                  <li key={pub.title} className="group flex gap-3 text-sm leading-relaxed">
+                    <PointDot className="[--primary:var(--year-color)]" />
+                    <span>
+                      <a
+                        href={pub.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-foreground underline decoration-foreground/30 underline-offset-2 transition-colors hover:text-[var(--year-color)] hover:decoration-[var(--year-color)]"
+                      >
+                        {pub.title}
+                      </a>
+                      <span className="text-foreground/75"> — {pub.journal}, {pub.year}</span>
+                      <br />
+                      <span className="text-xs text-foreground/70">
+                        {pub.authors.map((author, i) => (
+                          <span key={author}>
+                            <span
+                              className={
+                                author === "Miteshkumar Moirangthem"
+                                  ? "font-medium text-primary"
+                                  : undefined
+                              }
+                            >
+                              {author}
+                            </span>
+                            {i < pub.authors.length - 1 && ", "}
+                          </span>
+                        ))}
+                        {pub.acknowledged && (
+                          <>
+                            <span className="text-foreground/50"> · Acknowledged: </span>
+                            <span className="font-medium text-primary">Miteshkumar Moirangthem</span>
+                          </>
+                        )}
+                      </span>
                     </span>
-                    {i < pub.authors.length - 1 && ", "}
-                  </span>
+                  </li>
                 ))}
-                {pub.acknowledged && (
-                  <>
-                    <span className="text-foreground/50"> · Acknowledged: </span>
-                    <span className="font-medium text-primary">Miteshkumar Moirangthem</span>
-                  </>
-                )}
-              </span>
-            </span>
-          </li>
-        ))}
-      </ul>
+              </ul>
+            </section>
+          );
+        })}
+      </div>
     </>
   );
 }
