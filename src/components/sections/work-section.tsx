@@ -10,6 +10,9 @@ import {
 } from "@/components/research-areas";
 import { ParametersSection } from "@/components/parameters-section";
 import { GlassCard, SectionHeading, SubHeading } from "@/components/sections/section-heading";
+import { Reveal } from "@/components/ui/reveal";
+import { SectionDivider } from "@/components/ui/section-divider";
+import { ToolsStrip } from "@/components/tools-strip";
 
 export function WorkSection() {
   return (
@@ -57,14 +60,20 @@ export function WorkSection() {
         </div>
       </GlassCard>
 
-      <div>
+      <Reveal>
         <SubHeading>Research areas</SubHeading>
         <div className="mt-4 md:mt-6">
           <ResearchTopics />
         </div>
-      </div>
+      </Reveal>
 
-      <div>
+      <Reveal>
+        <ToolsStrip />
+      </Reveal>
+
+      <SectionDivider />
+
+      <Reveal>
         <SubHeading>
           Publications <span className="text-foreground/40">({publicationCount})</span>
         </SubHeading>
@@ -82,14 +91,16 @@ export function WorkSection() {
             </p>
           </div>
         </GlassCard>
-      </div>
+      </Reveal>
 
-      <div>
+      <SectionDivider />
+
+      <Reveal>
         <SubHeading>Ongoing projects</SubHeading>
         <div className="mt-4 md:mt-6">
           <OngoingProjects />
         </div>
-      </div>
+      </Reveal>
 
       <ParametersSection />
     </div>

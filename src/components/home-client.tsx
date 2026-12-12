@@ -7,9 +7,11 @@ import { NimbusMark } from "@/components/nimbusmd-mark";
 import { SectionDock, type DockSection } from "@/components/section-dock";
 import { ContactModal } from "@/components/contact-modal";
 import { SiteFooter } from "@/components/site-footer";
+import { CollabBand } from "@/components/collab-band";
 import { WorkSection } from "@/components/sections/work-section";
 import { AboutSection } from "@/components/sections/about-section";
 import { NimbusMDSection } from "@/components/sections/nimbusmd-section";
+import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { SITE_NAME } from "@/lib/site";
 
 type SectionId = "home" | "work" | "nimbusmd";
@@ -146,9 +148,13 @@ export function HomeClient() {
         </AnimatePresence>
       </main>
 
+      <CollabBand onContact={() => setContactOpen(true)} />
+
       <div>
         <SiteFooter />
       </div>
+
+      <ScrollProgress />
 
       <SectionDock
         sections={sections}

@@ -3,9 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import { PiArrowSquareOutDuotone, PiFunnelSimpleDuotone, PiQuotesDuotone } from "react-icons/pi";
 import { TimelineImageSlot } from "@/components/ui/timeline-image-slot";
 import { PointDot } from "@/components/ui/point-dot";
 import researchData from "@/data/research.json";
+import { onSpotlightMove } from "@/lib/spotlight";
 
 interface Publication {
   title: string;
@@ -155,7 +157,8 @@ export function ResearchTopics() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.45, delay: 0.06 * index }}
-          className={`glass relative flex min-h-[10.5rem] flex-col justify-end overflow-hidden rounded-2xl p-5 md:min-h-[13rem] md:p-6 ${cardHover}`}
+          onMouseMove={onSpotlightMove}
+          className={`glass spotlight relative flex min-h-[10.5rem] flex-col justify-end overflow-hidden rounded-2xl p-5 md:min-h-[13rem] md:p-6 ${cardHover}`}
         >
           <div
             aria-hidden
@@ -177,7 +180,45 @@ export function ResearchTopics() {
   );
 }
 
+const detailChip =
+  "inline-flex items-center gap-1 rounded-full border border-foreground/12 bg-foreground/[0.03] px-2 py-0.5 text-[10px] font-medium text-foreground/70";
+
+function PublicationChips({ pub }: { pub: Publication }) {
+  const isPreprint = /preprint/i.test(pub.journal);
+  const hasDoi = /doi/i.test(pub.link);
+  const hasAny = Boolean(pub.citations) || isPreprint || pub.edited || hasDoi;
+  if (!hasAny) return null;
+
+  return (
+    <span className="mt-2 flex flex-wrap items-center gap-1.5">
+      {pub.citations ? (
+        <span className={detailChip} title="Citations on Google Scholar">
+          <PiQuotesDuotone className="h-3 w-3" />
+          {pub.citations} {pub.citations === 1 ? "citation" : "citations"}
+        </span>
+      ) : null}
+      {isPreprint && <span className={detailChip}>Preprint</span>}
+      {pub.edited && <span className={detailChip}>Edited volume</span>}
+      {hasDoi && (
+        <a
+          href={pub.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${detailChip} transition-colors hover:border-[var(--year-color)] hover:text-[var(--year-color)]`}
+        >
+          DOI
+          <PiArrowSquareOutDuotone className="h-3 w-3" />
+        </a>
+      )}
+    </span>
+  );
+}
+
 export function Publications() {
+  const [yearFilter, setYearFilter] = useState<string>("all");
+  const visibleGroups =
+    yearFilter === "all" ? publicationsByYear : publicationsByYear.filter((group) => group.year === yearFilter);
+
   return (
     <>
       <div
@@ -201,8 +242,36 @@ export function Publications() {
         </div>
       </div>
 
-      <div className="mt-8 space-y-8">
-        {publicationsByYear.map(({ year, pubs }) => {
+      <div role="group" aria-label="Filter publications by year" className="mt-7 flex flex-wrap items-center gap-2">
+        <PiFunnelSimpleDuotone aria-hidden className="h-4 w-4 text-foreground/50" />
+        {[{ year: "all", count: sortedPublications.length }, ...publicationsByYear.map((g) => ({ year: g.year, count: g.pubs.length }))].map(
+          ({ year, count }) => {
+            const active = yearFilter === year;
+            const color = year === "all" ? null : yearColorClasses(year);
+            return (
+              <button
+                key={year}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setYearFilter(year)}
+                style={color?.style}
+                className={`${color?.className ?? ""} rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                  active
+                    ? year === "all"
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-[var(--year-color)] bg-[color-mix(in_oklab,var(--year-color)_16%,transparent)] text-[var(--year-color)]"
+                    : "border-foreground/15 text-foreground/70 hover:border-foreground/30 hover:text-foreground"
+                }`}
+              >
+                {year === "all" ? "All" : year} <span className="opacity-60">{count}</span>
+              </button>
+            );
+          }
+        )}
+      </div>
+
+      <div className="mt-6 space-y-8">
+        {visibleGroups.map(({ year, pubs }) => {
           const color = yearColorClasses(year);
           return (
             <section key={year} style={color.style} className={color.className} aria-label={`Publications from ${year}`}>
@@ -252,6 +321,7 @@ export function Publications() {
                           </>
                         )}
                       </span>
+                      <PublicationChips pub={pub} />
                     </span>
                   </li>
                 ))}
@@ -323,8 +393,9 @@ function ImageTile({ tile }: { tile: { slug: string; title: string } }) {
     <div
       ref={tileRef}
       onMouseEnter={open}
+      onMouseMove={onSpotlightMove}
       onMouseLeave={() => setBox(null)}
-      className="glass group relative rounded-2xl text-center lift hover:z-20"
+      className="glass spotlight group relative rounded-2xl text-center lift hover:z-20"
     >
       <div className="relative z-10 overflow-visible rounded-t-2xl">
         <TimelineImageSlot

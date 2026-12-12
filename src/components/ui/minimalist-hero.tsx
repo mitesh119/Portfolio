@@ -10,6 +10,7 @@ import {
   useTransform,
 } from 'framer-motion';
 import { cn } from '@/lib/utils';
+import { HeroAurora } from '@/components/ui/hero-aurora';
 
 interface MinimalistHeroProps {
   imageSrc: string;
@@ -22,6 +23,8 @@ interface MinimalistHeroProps {
   tagline?: React.ReactNode;
   /** Call-to-action buttons shown under the intro. */
   actions?: React.ReactNode;
+  /** Extra content (credential chips, stats) shown below the call-to-action buttons. */
+  extras?: React.ReactNode;
   /** CSS object-position used to centre the crop on the face. */
   imagePosition?: string;
   className?: string;
@@ -36,6 +39,7 @@ export const MinimalistHero = ({
   backgroundText,
   tagline,
   actions,
+  extras,
   imagePosition = '50% 50%',
   className,
 }: MinimalistHeroProps) => {
@@ -66,6 +70,8 @@ export const MinimalistHero = ({
         className
       )}
     >
+      <HeroAurora />
+
       {/* Name above, portrait below: a centred column, the name tucked slightly into the photo's top edge. */}
       <div className="relative flex flex-col items-center gap-2 md:gap-3">
         {backgroundText && (
@@ -136,6 +142,8 @@ export const MinimalistHero = ({
           {actions}
         </motion.div>
       )}
+
+      {extras}
     </div>
   );
 };

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { KineticGrid } from "@/components/ui/kinetic-grid";
 import {
@@ -12,15 +12,21 @@ import {
 } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+// Body: IBM Plex Sans (clean, technical, very legible). Headings: Newsreader, a refined editorial serif
+// with an optical-size axis so large titles get finer detail. Labels: IBM Plex Mono, the matching mono.
+const plexSans = IBM_Plex_Sans({ variable: "--font-plex-sans", subsets: ["latin"] });
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
   axes: ["opsz"],
 });
 
-const jetbrainsMono = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
 
 const title = `${SITE_NAME} | Molecular Dynamics & Computational Chemistry`;
 
@@ -90,7 +96,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${fraunces.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${plexSans.variable} ${newsreader.variable} ${plexMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <script

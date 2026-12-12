@@ -4,13 +4,21 @@ import React from 'react';
 import { PiArrowRightBold, PiEnvelopeSimpleDuotone } from 'react-icons/pi';
 import { MinimalistHero } from '@/components/ui/minimalist-hero';
 import { NIMBUS_WEBSITE } from '@/components/sections/nimbusmd-section';
+import { CredibilityBadges, RotatingFocus, StatsStrip } from '@/components/hero-extras';
 
 const MinimalistHeroDemo = ({ onContact }: { onContact: () => void }) => {
   return (
     <MinimalistHero
       imageSrc="/images/profile/avatar.jpg"
       imageAlt="Portrait of Miteshkumar Moirangthem"
-      tagline="Doctoral Scholar · Chemical Engineering · IIT Ropar"
+      tagline={
+        <>
+          Doctoral Scholar · Chemical Engineering · IIT Ropar
+          <span className="mt-2 block text-primary">
+            <RotatingFocus />
+          </span>
+        </>
+      }
       overlayText={
         <>
           I use molecular dynamics and computational chemistry to study nanomaterials, from metal
@@ -44,6 +52,12 @@ const MinimalistHeroDemo = ({ onContact }: { onContact: () => void }) => {
             <PiEnvelopeSimpleDuotone className="h-4 w-4" />
             Get in touch
           </button>
+        </>
+      }
+      extras={
+        <>
+          <CredibilityBadges />
+          <StatsStrip />
         </>
       }
       backgroundText="MITESHKUMAR MOIRANGTHEM"
