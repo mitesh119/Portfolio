@@ -5,8 +5,6 @@ import { PiBriefcaseDuotone, PiGraduationCapDuotone, PiMedalDuotone } from "reac
 import { motion } from "framer-motion";
 import { TimelineDemo } from "@/components/ui/timeline-demo";
 import { PointDot } from "@/components/ui/point-dot";
-import { ConferenceTalks } from "@/components/research-areas";
-import { SubHeading } from "@/components/sections/section-heading";
 import { CollapsibleSection } from "@/components/ui/collapsible-section";
 
 interface Entry {
@@ -89,13 +87,6 @@ export function CareerSection() {
                 </ul>
               </motion.div>
             ))}
-          </div>
-
-          <div>
-            <SubHeading>Conferences &amp; talks</SubHeading>
-            <div className="mt-6">
-              <ConferenceTalks />
-            </div>
           </div>
         </div>
       </CollapsibleSection>

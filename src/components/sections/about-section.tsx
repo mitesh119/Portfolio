@@ -5,8 +5,6 @@ import { GallerySection } from "@/components/gallery-section";
 import { GlassCard } from "@/components/sections/section-heading";
 import { CareerSection } from "@/components/sections/career-section";
 import { Reveal } from "@/components/ui/reveal";
-import { AwardsStrip } from "@/components/awards-strip";
-
 function Hl({ children }: { children: React.ReactNode }) {
   return <span className="text-foreground">{children}</span>;
 }
@@ -27,10 +25,6 @@ export function AboutSection({ onContact }: { onContact: () => void }) {
             </p>
           </GlassCard>
         </Reveal>
-
-        <div className="mt-10 md:mt-16">
-          <AwardsStrip />
-        </div>
       </div>
 
       <CareerSection />

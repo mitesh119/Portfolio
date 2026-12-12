@@ -95,23 +95,11 @@ const ongoingProjects: OngoingProject[] = [
   { slug: "proj-14", title: "Molecular Origin of Water Nucleation on Covalent Organic Frameworks" },
 ];
 
-interface ConferenceTalk {
-  slug: string;
-  title: string;
-}
-
-// Real conference presentations and talks, from the Conferences & Workshops page.
-const conferenceTalks: ConferenceTalk[] = [
-  { slug: "conf-1", title: "Best Oral Presentation — ICCMR-2026, Nagaland University" },
-  { slug: "conf-2", title: "Semi-finalist — Asian Paints Alchemy Conclave 2026" },
-  { slug: "conf-3", title: "Semi-finalist — Asian Paints Alchemy Conclave 2025" },
-  { slug: "conf-4", title: "Best Poster Award — NC-ECFCS-2024, Manipur University" },
-];
-
 interface ResearchArea {
   title: string;
   description: string;
-  image: string;
+  /** OKLCH hue (0-360) that colours this area's bullet, title and accent bar. */
+  hue: number;
 }
 
 // Real research areas, drawn from the "I am a..." intro on the Bio page: metal nanoparticles, protective
@@ -119,64 +107,49 @@ interface ResearchArea {
 const researchTopics: ResearchArea[] = [
   {
     title: "Metal Nanoparticles",
+    hue: 250,
     description: "Synthesis, characterization, and property prediction — integrating machine learning with molecular dynamics.",
-    image: "/images/gallery/proj-10.jpg",
   },
   {
     title: "Protective Surface Coatings",
+    hue: 300,
     description: "Multifunctional coating design for metal surfaces, modeled before it's synthesized.",
-    image: "/images/toc/toc-6.png",
   },
   {
     title: "Hydrogels",
+    hue: 185,
     description: "Supramolecular gel self-assembly, dye absorption, and multianalyte sensing.",
-    image: "/images/gallery/proj-6.jpg",
   },
   {
     title: "Atmospheric Water Harvesting",
+    hue: 150,
     description: "Rational design of nanomaterials that pull water directly from air.",
-    image: "/images/toc/toc-8.png",
   },
   {
     title: "Drug Discovery Systems",
+    hue: 20,
     description: "Molecular dynamics applied to protein–ligand and protein–drug interaction problems.",
-    image: "/images/gallery/proj-3.jpg",
   },
 ];
 
-const cardHover =
-  "lift hover:-translate-y-1";
-
 export function ResearchTopics() {
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {researchTopics.map((area, index) => (
-        <motion.div
+    <ul className="space-y-3">
+      {researchTopics.map((area) => (
+        <li
           key={area.title}
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.45, delay: 0.06 * index }}
-          onMouseMove={onSpotlightMove}
-          className={`glass spotlight relative flex min-h-[10.5rem] flex-col justify-end overflow-hidden rounded-2xl p-5 md:min-h-[13rem] md:p-6 ${cardHover}`}
+          style={{ "--hue": area.hue } as React.CSSProperties}
+          // --area-color: darker in light mode, lighter in dark mode, both from the same hue.
+          className="group flex gap-3 rounded-xl border-l-4 border-[var(--area-color)] bg-[color-mix(in_oklab,var(--area-color)_8%,transparent)] py-3 pl-4 pr-4 text-base leading-relaxed transition-colors [--area-color:oklch(0.5_0.17_var(--hue))] hover:bg-[color-mix(in_oklab,var(--area-color)_14%,transparent)] dark:[--area-color:oklch(0.78_0.13_var(--hue))]"
         >
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-cover bg-center opacity-40 dark:opacity-25"
-            style={{ backgroundImage: `url(${area.image})` }}
-          />
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/30"
-          />
-          <span aria-hidden className="relative mb-3 h-0.5 w-8 rounded-full bg-primary" />
-          <h4 className="relative font-heading text-xl leading-snug text-foreground sm:min-h-[3.45rem]">{area.title}</h4>
-          <p className="relative mt-2 text-sm leading-relaxed text-foreground/75 sm:min-h-[5.7rem]">
-            {area.description}
-          </p>
-        </motion.div>
+          <PointDot className="[--primary:var(--area-color)]" />
+          <span>
+            <span className="font-heading text-lg text-[var(--area-color)]">{area.title}</span>
+            <span className="text-foreground/75"> — {area.description}</span>
+          </span>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 
@@ -297,7 +270,9 @@ export function Publications() {
                       >
                         {pub.title}
                       </a>
-                      <span className="text-foreground/75"> — {pub.journal}, {pub.year}</span>
+                      <span className="text-foreground/75"> — </span>
+                      <span className="font-semibold text-orange-600 dark:text-orange-400">{pub.journal}</span>
+                      <span className="text-foreground/75">, {pub.year}</span>
                       <br />
                       <span className="text-xs text-foreground/70">
                         {pub.authors.map((author, i) => (
@@ -443,10 +418,6 @@ function ImageTileGrid({ tiles }: { tiles: { slug: string; title: string }[] }) 
 
 export function OngoingProjects() {
   return <ImageTileGrid tiles={ongoingProjects} />;
-}
-
-export function ConferenceTalks() {
-  return <ImageTileGrid tiles={conferenceTalks} />;
 }
 
 export const publicationCount = publications.length;

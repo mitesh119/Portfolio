@@ -77,7 +77,6 @@ const stats = [
   { label: "Publications", value: totals.publications },
   { label: "Citations", value: researchData.scholar.totalCitations },
   { label: "h-index", value: researchData.scholar.hIndex },
-  { label: "Co-authors", value: totals.coauthors },
 ];
 
 export function StatsStrip() {
@@ -86,7 +85,7 @@ export function StatsStrip() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.95 }}
-      className="glass grid w-full max-w-xl grid-cols-2 divide-x divide-y divide-border overflow-hidden rounded-2xl sm:grid-cols-4 sm:divide-y-0"
+      className="glass grid w-full max-w-xl grid-cols-3 divide-x divide-border overflow-hidden rounded-2xl"
     >
       {stats.map(({ label, value }) => (
         <div key={label} className="flex flex-col items-center px-4 py-3.5">
