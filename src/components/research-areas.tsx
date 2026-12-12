@@ -59,7 +59,6 @@ const ongoingProjects: OngoingProject[] = [
   { slug: "proj-4", title: "MD Calculations for Protein–Ligand Interaction" },
   { slug: "proj-5", title: "Understanding Supramolecular Gelation" },
   { slug: "proj-6", title: "Decoding Water Dynamics in Polymeric Gels" },
-  { slug: "proj-7", title: "Understanding Amino Acid Self-Assembly" },
   { slug: "proj-8", title: "Decoding Microwave-Assisted COF Synthesis" },
   { slug: "proj-9", title: "Unlocking the Behavior of Molecular Machines" },
   { slug: "proj-10", title: "Elucidating the Behavior of Ligand-Coated Nanoparticles on Janus Surfaces" },
