@@ -1,6 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence, motion } from "framer-motion";
 import { TimelineImageSlot } from "@/components/ui/timeline-image-slot";
 import { PointDot } from "@/components/ui/point-dot";
 import researchData from "@/data/research.json";
@@ -64,6 +66,7 @@ const ongoingProjects: OngoingProject[] = [
   { slug: "proj-10", title: "Elucidating the Behavior of Ligand-Coated Nanoparticles on Janus Surfaces" },
   { slug: "proj-11", title: "How Metal Nanoflowers Are Formed" },
   { slug: "proj-12", title: "Tailoring Lipid Nanoparticles for RNA Delivery" },
+  { slug: "proj-14", title: "Molecular Origin of Water Nucleation on Covalent Organic Frameworks" },
 ];
 
 interface ConferenceTalk {
@@ -218,25 +221,107 @@ export function Publications() {
   );
 }
 
+interface PreviewBox {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+/**
+ * A tile with a cropped thumbnail. While the pointer is over it, the whole image (uncropped, at its
+ * natural aspect ratio) pops open over the tile; moving the pointer away closes it again.
+ * The popup is portalled to <body> so the tile's transform/backdrop-filter can't break `fixed` positioning.
+ */
+function ImageTile({ tile }: { tile: { slug: string; title: string } }) {
+  const src = `/images/gallery/${tile.slug}.jpg`;
+  const tileRef = useRef<HTMLDivElement>(null);
+  const [ratio, setRatio] = useState<number | null>(null);
+  const [box, setBox] = useState<PreviewBox | null>(null);
+
+  // Learn the natural aspect ratio up front (the thumbnail already pulled the file into the cache).
+  useEffect(() => {
+    const img = new window.Image();
+    img.onload = () => setRatio(img.naturalWidth / img.naturalHeight);
+    img.src = src;
+  }, [src]);
+
+  // A fixed popup would drift away from the tile on scroll, so just close it.
+  useEffect(() => {
+    if (!box) return;
+    const close = () => setBox(null);
+    window.addEventListener("scroll", close, { passive: true });
+    return () => window.removeEventListener("scroll", close);
+  }, [box]);
+
+  const open = () => {
+    const el = tileRef.current;
+    if (!el || !ratio) return;
+    const rect = el.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const margin = 8;
+    let width = Math.min(420, vw - margin * 2);
+    let height = width / ratio;
+    if (height > vh * 0.7) {
+      height = vh * 0.7;
+      width = height * ratio;
+    }
+    const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(value, max));
+    setBox({
+      width,
+      height,
+      left: clamp(rect.left + rect.width / 2 - width / 2, margin, vw - width - margin),
+      top: clamp(rect.top + rect.height / 2 - height / 2, margin, vh - height - margin),
+    });
+  };
+
+  return (
+    <div
+      ref={tileRef}
+      onMouseEnter={open}
+      onMouseLeave={() => setBox(null)}
+      className="glass group relative rounded-2xl text-center lift hover:z-20"
+    >
+      <div className="relative z-10 overflow-visible rounded-t-2xl">
+        <TimelineImageSlot
+          src={src}
+          alt={tile.title}
+          className="h-24 w-full rounded-2xl md:h-28"
+        />
+      </div>
+      <p className="relative z-0 flex min-h-[3.5rem] items-center justify-center p-2 text-center text-xs leading-snug text-foreground/85">
+        {tile.title}
+      </p>
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {box && (
+              <motion.div
+                key="preview"
+                initial={{ opacity: 0, scale: 0.92 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.92 }}
+                transition={{ duration: 0.18, ease: "easeOut" }}
+                style={{ left: box.left, top: box.top, width: box.width, height: box.height }}
+                className="pointer-events-none fixed z-[100] overflow-hidden rounded-2xl border border-border bg-background shadow-2xl"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={src} alt="" className="h-full w-full object-contain" />
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
+    </div>
+  );
+}
+
 function ImageTileGrid({ tiles }: { tiles: { slug: string; title: string }[] }) {
   return (
     <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
       {tiles.map((tile) => (
-        <div
-          key={tile.slug}
-          className="glass group relative rounded-2xl text-center lift hover:z-20"
-        >
-          <div className="relative z-10 overflow-visible rounded-t-2xl">
-            <TimelineImageSlot
-              src={`/images/gallery/${tile.slug}.jpg`}
-              alt={tile.title}
-              className="h-24 w-full origin-bottom rounded-2xl transition-transform duration-300 group-hover:scale-125 md:h-28"
-            />
-          </div>
-          <p className="relative z-0 flex min-h-[3.5rem] items-center justify-center p-2 text-center text-xs leading-snug text-foreground/85">
-            {tile.title}
-          </p>
-        </div>
+        <ImageTile key={tile.slug} tile={tile} />
       ))}
     </div>
   );
