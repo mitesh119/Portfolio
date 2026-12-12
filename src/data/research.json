@@ -1,18 +1,36 @@
 {
   "scholar": {
     "authorId": "6Nt1fYcAAAAJ",
-    "syncedAt": "2026-11-12",
-    "totalCitations": 44,
+    "syncedAt": "2026-12-12",
+    "totalCitations": 49,
     "citationsPerYear": {
       "2023": 0,
       "2024": 0,
       "2025": 5,
-      "2026": 39
+      "2026": 44
     },
     "hIndex": 3
   },
   "ignoredTitles": [],
   "publications": [
+    {
+      "title": "Decoding Self‐Assembly of Amino Acids via Molecular Dynamics, Experiments, and Machine Learning",
+      "journal": "Small Science",
+      "year": "2026",
+      "authors": [
+        "Kush Kumar",
+        "Sachin Sudhakar Pujeri",
+        "Athul Mohan",
+        "Miteshkumar Moirangthem",
+        "Manisha Ojha",
+        "Chandrakala Meena",
+        "Karthik Pushpavanam",
+        "Santosh Kumar Meena"
+      ],
+      "link": "https://onlinelibrary.wiley.com/doi/abs/10.1002/smsc.70446",
+      "scholarId": "6Nt1fYcAAAAJ:aqlVkmm33-oC",
+      "citations": 0
+    },
     {
       "title": "Cholesterol Condensation and Phospholipid Convergence in cis-ssPalmO-phe Bilayers: A Molecular Dynamics Study",
       "journal": "ChemRxiv (preprint)",
@@ -42,7 +60,7 @@
       "link": "https://doi.org/10.1002/smll.76340",
       "acknowledged": true,
       "scholarId": "6Nt1fYcAAAAJ:qxL8FJ1GzNcC",
-      "citations": 0
+      "citations": 1
     },
     {
       "title": "Decoding Membrane Biophysics for Nucleic Acid Delivery: Bridging Bilayer Simulations and Lipid Nanoparticle Functionality",
@@ -112,7 +130,7 @@
       "link": "https://doi.org/10.1021/acs.langmuir.5c05632",
       "toc": "/images/toc/toc-1.png",
       "scholarId": "6Nt1fYcAAAAJ:hqOjcs7Dif8C",
-      "citations": 2
+      "citations": 3
     },
     {
       "title": "From Crystallites to Columns: Hierarchical Zn/Ni Bimetallic MOF-Biopolymer Composite Beads as High-Capacity Adsorbents for 17β-Estradiol in Water",
@@ -161,7 +179,7 @@
       "link": "https://onlinelibrary.wiley.com/doi/abs/10.1002/9783527844791.ch11",
       "toc": "/images/toc/toc-4.png",
       "scholarId": "6Nt1fYcAAAAJ:YsMSGLbcyi4C",
-      "citations": 1
+      "citations": 2
     },
     {
       "title": "Investigating the Design of ssPalmO-Derived Lipid Nanoparticles for mRNA Delivery Applications Using Molecular Dynamics Simulations",
@@ -203,7 +221,7 @@
       "link": "https://pubs.acs.org/acsodf/article/10/41/48900/3657189",
       "toc": "/images/toc/toc-6.png",
       "scholarId": "6Nt1fYcAAAAJ:W7OEmFMy1HYC",
-      "citations": 8
+      "citations": 9
     },
     {
       "title": "Unlocking Long Life Aqueous Zinc-Sulfur Rechargeable Battery Derived from Zinc Waste Powering 30 LEDs",
@@ -238,7 +256,7 @@
       "link": "https://doi.org/10.1021/acs.langmuir.5c01976",
       "toc": "/images/toc/toc-8.png",
       "scholarId": "6Nt1fYcAAAAJ:Tyk-4Ss8FVUC",
-      "citations": 8
+      "citations": 9
     }
   ],
   "institutions": [
@@ -276,7 +294,9 @@
       ],
       "people": [
         "Karthik S. Pushpavanam",
-        "Tanu Tiwari"
+        "Tanu Tiwari",
+        "Sachin Sudhakar Pujeri",
+        "Manisha Ojha"
       ]
     },
     {
@@ -329,6 +349,9 @@
       "location": [
         18.5308,
         73.806
+      ],
+      "people": [
+        "Athul Mohan"
       ]
     },
     {
