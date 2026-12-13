@@ -1,11 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, animate, motion, useInView, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { PiBuildingsDuotone, PiGraduationCapDuotone } from "react-icons/pi";
-import { SiGooglescholar, SiOrcid, SiResearchgate } from "react-icons/si";
+import { SiGooglescholar, SiResearchgate } from "react-icons/si";
 import researchData from "@/data/research.json";
-import { cumulativeResearchCounts } from "@/components/research-areas";
 import { NIMBUS_WEBSITE } from "@/components/sections/nimbusmd-section";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -51,56 +50,6 @@ export function RotatingFocus() {
   );
 }
 
-/** Counts from 0 up to `value` the first time it is on screen. */
-function CountUp({ value }: { value: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true });
-  const reduceMotion = useReducedMotion();
-  const [shown, setShown] = useState(reduceMotion ? value : 0);
-
-  useEffect(() => {
-    if (!inView || reduceMotion) return;
-    const controls = animate(0, value, {
-      duration: 1.4,
-      ease: EASE,
-      onUpdate: (latest) => setShown(Math.round(latest)),
-    });
-    return () => controls.stop();
-  }, [inView, reduceMotion, value]);
-
-  return <span ref={ref}>{shown}</span>;
-}
-
-// Numbers come straight from the Scholar sync in research.json, so they stay current with each sync.
-const totals = cumulativeResearchCounts([9999])[0];
-const stats = [
-  { label: "Publications", value: totals.publications },
-  { label: "Citations", value: researchData.scholar.totalCitations },
-  { label: "h-index", value: researchData.scholar.hIndex },
-];
-
-export function StatsStrip() {
-  return (
-    <motion.dl
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: 0.95 }}
-      className="glass grid w-full max-w-xl grid-cols-3 divide-x divide-border overflow-hidden rounded-2xl"
-    >
-      {stats.map(({ label, value }) => (
-        <div key={label} className="flex flex-col items-center px-4 py-3.5">
-          <dd className="font-heading text-2xl tabular-nums text-primary md:text-3xl">
-            <CountUp value={value} />
-          </dd>
-          <dt className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-foreground/60">
-            {label}
-          </dt>
-        </div>
-      ))}
-    </motion.dl>
-  );
-}
-
 interface Badge {
   label: string;
   Icon: React.ComponentType<{ className?: string }>;
@@ -115,7 +64,6 @@ const badges: Badge[] = [
     Icon: SiGooglescholar,
     href: `https://scholar.google.com/citations?user=${researchData.scholar.authorId}&hl=en`,
   },
-  { label: "ORCID", Icon: SiOrcid, href: "https://orcid.org/0009-0006-8538-4251" },
   {
     label: "ResearchGate",
     Icon: SiResearchgate,

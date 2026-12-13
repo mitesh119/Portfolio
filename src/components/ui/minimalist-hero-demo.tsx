@@ -4,7 +4,7 @@ import React from 'react';
 import { PiArrowRightBold, PiEnvelopeSimpleDuotone } from 'react-icons/pi';
 import { MinimalistHero } from '@/components/ui/minimalist-hero';
 import { NIMBUS_WEBSITE } from '@/components/sections/nimbusmd-section';
-import { CredibilityBadges, RotatingFocus, StatsStrip } from '@/components/hero-extras';
+import { CredibilityBadges, RotatingFocus } from '@/components/hero-extras';
 
 const MinimalistHeroDemo = ({ onContact }: { onContact: () => void }) => {
   return (
@@ -54,12 +54,7 @@ const MinimalistHeroDemo = ({ onContact }: { onContact: () => void }) => {
           </button>
         </>
       }
-      extras={
-        <>
-          <CredibilityBadges />
-          <StatsStrip />
-        </>
-      }
+      extras={<CredibilityBadges />}
       backgroundText="MITESHKUMAR MOIRANGTHEM"
     />
   );
