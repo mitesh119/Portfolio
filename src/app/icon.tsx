@@ -14,7 +14,7 @@ export default function Icon() {
           alignItems: "center",
           justifyContent: "center",
           borderRadius: 14,
-          background: "linear-gradient(135deg, #1d4ed8 0%, #0e2a47 100%)",
+          background: "linear-gradient(135deg, #1e3a5f 0%, #0b1a2e 100%)",
           color: "#ffffff",
           fontSize: 30,
           fontWeight: 700,

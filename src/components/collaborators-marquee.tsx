@@ -29,15 +29,19 @@ export function CollaboratorsMarquee() {
         className="w-full overflow-hidden"
         style={{ maskImage: "linear-gradient(to right, transparent, black 12%, black 88%, transparent)" }}
       >
-        <div className="flex w-max animate-[marquee_28s_linear_infinite] items-center gap-10 hover:[animation-play-state:paused]">
+        <div className="flex w-max animate-[marquee_40s_linear_infinite] items-start gap-6 py-2 hover:[animation-play-state:paused]">
           {track.map(({ name, src }, i) => (
-            <div
-              key={`${name}-${i}`}
-              className="flex h-14 w-28 shrink-0 items-center justify-center rounded-xl border border-border bg-white p-2 shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-md dark:border-border/60"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={src} alt={name} title={name} className="h-full w-full object-contain" />
-            </div>
+            <figure key={`${name}-${i}`} className="group flex w-36 shrink-0 flex-col items-center gap-2.5" aria-hidden={i >= institutions.length}>
+              <div className="flex h-20 w-full items-center justify-center rounded-2xl border border-foreground/10 bg-white p-3 shadow-[0_1px_2px_rgb(15_23_42/0.05),0_10px_24px_-14px_rgb(15_23_42/0.25)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-primary/40 group-hover:shadow-[0_1px_2px_rgb(15_23_42/0.06),0_18px_32px_-16px_rgb(37_99_235/0.4)]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={src}
+                  alt={name}
+                  className="h-full w-full object-contain saturate-[0.85] transition-[filter] duration-300 group-hover:saturate-100"
+                />
+              </div>
+              <figcaption className="w-full text-balance text-center text-xs font-medium leading-snug text-foreground/70">{name}</figcaption>
+            </figure>
           ))}
         </div>
       </div>

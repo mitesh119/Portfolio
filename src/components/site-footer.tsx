@@ -3,34 +3,29 @@
 import { motion, type Variants } from "framer-motion";
 import { SiGooglescholar, SiResearchgate } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa";
-import { CONTACT_EMAIL } from "@/components/contact-modal";
 
 const socials = [
   {
     label: "Google Scholar",
     href: "https://scholar.google.com/citations?user=6Nt1fYcAAAAJ&hl=en",
     Icon: SiGooglescholar,
-    rotate: -5,
+    brand: "#4285F4",
+    rotate: -3,
   },
   {
     label: "ResearchGate",
     href: "https://www.researchgate.net/profile/Miteshkumar-Moirangthem",
     Icon: SiResearchgate,
-    rotate: 5,
+    brand: "#00A99D",
+    rotate: 3,
   },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/mitesh-moirangthem/",
     Icon: FaLinkedin,
-    rotate: -5,
+    brand: "#0A66C2",
+    rotate: -3,
   },
-];
-
-const footerLinks = [
-  { label: "Home", href: "#home" },
-  { label: "Work", href: "#work" },
-  { label: "NimbusMD", href: "#nimbusmd" },
-  { label: "Email", href: `mailto:${CONTACT_EMAIL}` },
 ];
 
 const containerVariants: Variants = {
@@ -65,8 +60,8 @@ export function SiteFooter() {
         variants={containerVariants}
         className="mx-auto flex w-full max-w-7xl flex-col items-center gap-6 px-8 md:px-12"
       >
-        <motion.div variants={itemVariants} className="flex items-center gap-3">
-          {socials.map(({ label, href, Icon, rotate }) => (
+        <motion.div variants={itemVariants} className="flex flex-wrap items-center justify-center gap-3">
+          {socials.map(({ label, href, Icon, brand, rotate }) => (
             <motion.a
               key={label}
               href={href}
@@ -74,12 +69,20 @@ export function SiteFooter() {
               rel="noopener noreferrer"
               aria-label={label}
               title={label}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-foreground/10 text-foreground/65 transition-colors duration-200 hover:border-primary/40 hover:text-primary"
-              whileHover={{ scale: 1.1, rotate }}
-              whileTap={{ scale: 0.9 }}
+              className="group inline-flex items-center gap-2.5 rounded-full border border-foreground/12 bg-card/70 py-1.5 pl-1.5 pr-4 text-sm font-medium text-foreground/80 shadow-sm transition-[border-color,box-shadow,color] duration-200 hover:border-[var(--brand)] hover:text-foreground hover:shadow-md"
+              style={{ "--brand": brand } as React.CSSProperties}
+              whileHover={{ y: -2, rotate }}
+              whileTap={{ scale: 0.95 }}
               transition={{ type: "spring", stiffness: 400, damping: 17 }}
             >
-              <Icon size={17} />
+              <span
+                aria-hidden
+                className="flex h-8 w-8 items-center justify-center rounded-full text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.3)]"
+                style={{ backgroundColor: brand }}
+              >
+                <Icon size={15} />
+              </span>
+              {label}
             </motion.a>
           ))}
         </motion.div>
@@ -95,19 +98,8 @@ export function SiteFooter() {
         transition={{ ease: "linear", duration: 20 }}
       />
 
-      <div className="mx-auto mt-6 flex w-full max-w-6xl flex-col items-center gap-3 px-5 text-xs text-foreground/75 sm:flex-row sm:justify-between md:px-10">
+      <div className="mx-auto mt-6 flex w-full max-w-6xl items-center justify-center px-5 text-xs text-foreground/75 md:px-10">
         <span>© {new Date().getFullYear()} Miteshkumar Moirangthem. All rights reserved.</span>
-        <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-          {footerLinks.map(({ label, href }) => (
-            <a
-              key={label}
-              href={href}
-              className="underline-offset-4 transition-colors hover:text-foreground hover:underline"
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
       </div>
     </footer>
   );

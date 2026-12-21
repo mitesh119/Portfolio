@@ -51,7 +51,7 @@ const sortedPublications = [...publications].sort((a, b) => Number(b.year) - Num
 
 // One hue per year (oklch hue angle), so a year keeps its colour as new ones are added. Anchored on 2026 =
 // the site's blue, then walking to clearly different hues for earlier years.
-const YEAR_HUES = [264, 320, 25, 85, 160, 200];
+const YEAR_HUES = [255, 85, 200, 150, 25, 300];
 const NEWEST_YEAR_ANCHOR = 2026;
 
 function yearColorClasses(year: string) {
@@ -59,7 +59,7 @@ function yearColorClasses(year: string) {
   return {
     style: { "--hue": YEAR_HUES[offset] } as React.CSSProperties,
     // --year-color: darker in light mode, lighter in dark mode, both from the same hue.
-    className: "[--year-color:oklch(0.48_0.17_var(--hue))] dark:[--year-color:oklch(0.78_0.12_var(--hue))]",
+    className: "[--year-color:oklch(0.46_0.12_var(--hue))] dark:[--year-color:oklch(0.8_0.1_var(--hue))]",
   };
 }
 
@@ -110,12 +110,12 @@ interface ResearchArea {
 const researchTopics: ResearchArea[] = [
   {
     title: "Metal Nanoparticles",
-    hue: 250,
+    hue: 255,
     description: "Synthesis, characterization, and property prediction — integrating machine learning with molecular dynamics.",
   },
   {
     title: "Protective Surface Coatings",
-    hue: 300,
+    hue: 85,
     description: "Multifunctional coating design for metal surfaces, modeled before it's synthesized.",
   },
   {
@@ -130,7 +130,7 @@ const researchTopics: ResearchArea[] = [
   },
   {
     title: "Drug Discovery Systems",
-    hue: 20,
+    hue: 25,
     description: "Molecular dynamics applied to protein–ligand and protein–drug interaction problems.",
   },
 ];
@@ -143,7 +143,7 @@ export function ResearchTopics() {
           key={area.title}
           style={{ "--hue": area.hue } as React.CSSProperties}
           // --area-color: darker in light mode, lighter in dark mode, both from the same hue.
-          className="group flex gap-3 rounded-xl border-l-4 border-[var(--area-color)] bg-[color-mix(in_oklab,var(--area-color)_8%,transparent)] py-3 pl-4 pr-4 text-base leading-relaxed transition-colors [--area-color:oklch(0.5_0.17_var(--hue))] hover:bg-[color-mix(in_oklab,var(--area-color)_14%,transparent)] dark:[--area-color:oklch(0.78_0.13_var(--hue))]"
+          className="group flex gap-3 rounded-xl border border-[color-mix(in_oklab,var(--area-color)_30%,transparent)] bg-[color-mix(in_oklab,var(--area-color)_8%,transparent)] px-4 py-3 text-base leading-relaxed transition-colors [--area-color:oklch(0.46_0.12_var(--hue))] hover:bg-[color-mix(in_oklab,var(--area-color)_14%,transparent)] dark:[--area-color:oklch(0.8_0.1_var(--hue))]"
         >
           <PointDot className="[--primary:var(--area-color)]" />
           <span>
@@ -157,7 +157,7 @@ export function ResearchTopics() {
 }
 
 const detailChip =
-  "inline-flex items-center gap-1 rounded-full border border-foreground/12 bg-foreground/[0.03] px-2 py-0.5 text-[10px] font-medium text-foreground/70";
+  "inline-flex items-center gap-1 rounded-full border border-foreground/12 bg-foreground/[0.03] px-2 py-0.5 text-xs font-medium text-foreground/70";
 
 const COLLAPSED_AUTHORS = 4;
 
@@ -261,7 +261,7 @@ function PublicationCard({ pub, index, number }: { pub: Publication; index: numb
           </a>
         </h4>
         <p className="text-sm">
-          <span className="font-semibold text-orange-600 dark:text-orange-400">{pub.journal}</span>
+          <span className="font-semibold text-gold-ink">{pub.journal}</span>
           <span className="text-foreground/60">, {pub.year}</span>
         </p>
         <AuthorLine pub={pub} />
@@ -329,7 +329,7 @@ export function Publications() {
                   aria-pressed={active}
                   onClick={() => setYearFilter(year)}
                   style={color?.style}
-                  className={`${color?.className ?? ""} rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                  className={`${color?.className ?? ""} inline-flex min-h-9 items-center rounded-full border px-3.5 text-xs font-medium transition-colors ${
                     active
                       ? year === "all"
                         ? "border-primary bg-primary text-primary-foreground"
@@ -352,12 +352,12 @@ export function Publications() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search title, journal, author"
-            className="w-full rounded-full border border-foreground/15 bg-transparent py-1.5 pl-9 pr-3 text-sm text-foreground outline-none transition-colors placeholder:text-foreground/45 focus:border-primary"
+            className="w-full rounded-full border border-foreground/15 bg-transparent min-h-9 py-1.5 pl-9 pr-3 text-sm text-foreground transition-colors placeholder:text-foreground/55 focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           />
         </label>
       </div>
 
-      <p className="mt-3 text-xs text-foreground/55" aria-live="polite">
+      <p className="mt-3 text-xs text-foreground/65" aria-live="polite">
         Showing {shown} of {sortedPublications.length}
       </p>
 

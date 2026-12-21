@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { PiBuildingsDuotone, PiGraduationCapDuotone } from "react-icons/pi";
+import { PiBuildingsFill, PiGraduationCapFill } from "react-icons/pi";
 import { SiGooglescholar, SiResearchgate } from "react-icons/si";
 import researchData from "@/data/research.json";
 import { NIMBUS_WEBSITE } from "@/components/sections/nimbusmd-section";
@@ -53,26 +53,37 @@ export function RotatingFocus() {
 interface Badge {
   label: string;
   Icon: React.ComponentType<{ className?: string }>;
+  brand: string;
   href?: string;
 }
 
 const badges: Badge[] = [
-  { label: "IIT Ropar", Icon: PiGraduationCapDuotone },
-  { label: "CEO · NimbusMD", Icon: PiBuildingsDuotone, href: NIMBUS_WEBSITE },
+  { label: "IIT Ropar", Icon: PiGraduationCapFill, brand: "oklch(0.36 0.085 255)" },
+  { label: "CEO · NimbusMD", Icon: PiBuildingsFill, brand: "#C8102E", href: NIMBUS_WEBSITE },
   {
     label: "Google Scholar",
     Icon: SiGooglescholar,
+    brand: "#4285F4",
     href: `https://scholar.google.com/citations?user=${researchData.scholar.authorId}&hl=en`,
   },
   {
     label: "ResearchGate",
     Icon: SiResearchgate,
+    brand: "#00A99D",
     href: "https://www.researchgate.net/profile/Miteshkumar-Moirangthem",
   },
 ];
 
 const chip =
-  "inline-flex items-center gap-1.5 rounded-full border border-foreground/12 bg-foreground/[0.03] px-3 py-1 text-xs font-medium text-foreground/75";
+  "inline-flex items-center gap-2 rounded-full border border-foreground/12 bg-card/60 py-1 pl-1 pr-3 text-xs font-medium text-foreground/80";
+
+function BadgeIcon({ Icon, brand }: { Icon: React.ComponentType<{ className?: string }>; brand: string }) {
+  return (
+    <span aria-hidden className="flex h-6 w-6 items-center justify-center rounded-full text-white" style={{ backgroundColor: brand }}>
+      <Icon className="h-3 w-3" />
+    </span>
+  );
+}
 
 export function CredibilityBadges() {
   return (
@@ -83,7 +94,7 @@ export function CredibilityBadges() {
       className="flex flex-wrap items-center justify-center gap-2"
       aria-label="Affiliations and profiles"
     >
-      {badges.map(({ label, Icon, href }) => (
+      {badges.map(({ label, Icon, brand, href }) => (
         <li key={label}>
           {href ? (
             <a
@@ -92,12 +103,12 @@ export function CredibilityBadges() {
               rel="noopener noreferrer"
               className={`${chip} transition-colors duration-200 hover:border-primary/40 hover:bg-primary/8 hover:text-primary`}
             >
-              <Icon className="h-3.5 w-3.5" />
+              <BadgeIcon Icon={Icon} brand={brand} />
               {label}
             </a>
           ) : (
             <span className={chip}>
-              <Icon className="h-3.5 w-3.5" />
+              <BadgeIcon Icon={Icon} brand={brand} />
               {label}
             </span>
           )}

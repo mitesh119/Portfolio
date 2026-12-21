@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
-import { PiFlaskDuotone, PiHouseDuotone } from "react-icons/pi";
+import { PiFlaskFill, PiHouseFill } from "react-icons/pi";
 import { NimbusMark } from "@/components/nimbusmd-mark";
-import { SectionDock, type DockSection } from "@/components/section-dock";
+import { NAVY_TILE, SectionDock, type DockSection } from "@/components/section-dock";
 import { ContactModal } from "@/components/contact-modal";
 import { SiteFooter } from "@/components/site-footer";
 import { CollabBand } from "@/components/collab-band";
@@ -17,9 +17,9 @@ import { SITE_NAME } from "@/lib/site";
 type SectionId = "home" | "work" | "nimbusmd";
 
 const sections: DockSection<SectionId>[] = [
-  { id: "home", label: "Home", icon: PiHouseDuotone, color: "text-primary" },
-  { id: "work", label: "Work", icon: PiFlaskDuotone, color: "text-primary" },
-  { id: "nimbusmd", label: "NimbusMD", icon: NimbusMark, color: "text-[#0E2A47] dark:text-white" },
+  { id: "home", label: "Home", icon: PiHouseFill, color: "text-primary", tile: NAVY_TILE },
+  { id: "work", label: "Work", icon: PiFlaskFill, color: "text-primary", tile: NAVY_TILE },
+  { id: "nimbusmd", label: "NimbusMD", icon: NimbusMark, color: "text-[#0E2A47]", tile: "bg-white text-[#0E2A47] shadow-[0_1px_2px_rgb(15_23_42/0.1),0_6px_14px_-8px_rgb(15_23_42/0.45)] ring-1 ring-black/5" },
 ];
 
 const SITE_TITLE = `${SITE_NAME} | Molecular Dynamics & Computational Chemistry`;
@@ -101,6 +101,19 @@ export function HomeClient() {
     sync(true);
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
+  }, [show]);
+
+  // An in-page link such as "View research" (href="#work") does nothing when the address bar already says
+  // #work but another view is showing (for example after a reload or a hot update). The browser fires no
+  // hashchange then, so re-sync from the link itself.
+  useEffect(() => {
+    const onLinkClick = (e: MouseEvent) => {
+      const link = (e.target as Element | null)?.closest?.('a[href^="#"]');
+      const id = link?.getAttribute("href")?.slice(1);
+      if (id && isSectionId(id) && window.location.hash.slice(1) === id) show(id);
+    };
+    document.addEventListener("click", onLinkClick);
+    return () => document.removeEventListener("click", onLinkClick);
   }, [show]);
 
   // Each view gets its own tab title, so history entries and bookmarks are distinguishable.

@@ -26,7 +26,7 @@ export function WorkSection() {
         />
         <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-foreground/55">
+            <span className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-foreground/55">
               Venture
             </span>
             <Image

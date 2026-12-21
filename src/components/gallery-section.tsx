@@ -25,11 +25,16 @@ export function GallerySection() {
     <section className="w-full pt-2 md:pt-4">
       <ThreeDPhotoCarousel images={images} />
 
-      <blockquote className="mx-auto mt-4 max-w-md px-6 text-center md:mt-10">
-        <p className="text-balance text-sm italic text-foreground/90">
-          &ldquo;Nothing in life is to be feared, it is only to be understood.&rdquo;
+      <blockquote className="mx-auto mt-6 max-w-lg px-6 text-center md:mt-12">
+        <span aria-hidden className="block font-heading text-5xl leading-none text-gold">&ldquo;</span>
+        <p className="-mt-3 text-balance font-heading text-xl italic leading-snug text-gold-ink md:text-2xl">
+          Nothing in life is to be feared, it is only to be understood.
         </p>
-        <footer className="mt-1.5 text-xs not-italic text-foreground/75">— Marie Curie</footer>
+        <footer className="mt-3 flex items-center justify-center gap-3 text-xs font-medium uppercase tracking-[0.16em] not-italic text-foreground/70">
+          <span aria-hidden className="h-px w-8 bg-gold/70" />
+          Marie Curie
+          <span aria-hidden className="h-px w-8 bg-gold/70" />
+        </footer>
       </blockquote>
     </section>
   );

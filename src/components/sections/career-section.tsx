@@ -15,7 +15,7 @@ interface Entry {
 const columns: { icon: IconType; color: string; title: string; entries: Entry[] }[] = [
   {
     icon: PiGraduationCapDuotone,
-    color: "text-blue-500 dark:text-blue-400",
+    color: "text-primary",
     title: "Education",
     entries: [
       { title: "PhD, Chemical Engineering — IIT Ropar", meta: "2023 – present · DST-INSPIRE SRF · CGPA 9.25" },
@@ -25,7 +25,7 @@ const columns: { icon: IconType; color: string; title: string; entries: Entry[] 
   },
   {
     icon: PiBriefcaseDuotone,
-    color: "text-violet-500 dark:text-violet-400",
+    color: "text-primary",
     title: "Roles",
     entries: [
       { title: "Director & CEO, NimbusMD Private Limited", meta: "Nov 2026 – present" },
@@ -37,7 +37,7 @@ const columns: { icon: IconType; color: string; title: string; entries: Entry[] 
   },
   {
     icon: PiMedalDuotone,
-    color: "text-amber-500 dark:text-amber-400",
+    color: "text-gold-ink",
     title: "Honors",
     entries: [
       { title: "Best Oral Presentation", meta: "ICCMR-2026, Nagaland University" },

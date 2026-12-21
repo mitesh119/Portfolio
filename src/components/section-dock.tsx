@@ -9,7 +9,7 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { PiEnvelopeSimpleDuotone, PiListDuotone } from "react-icons/pi";
+import { PiEnvelopeSimpleFill, PiListDuotone } from "react-icons/pi";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/theme-toggle";
 
@@ -21,7 +21,13 @@ export interface DockSection<T extends string> {
   icon: DockIcon;
   /** Tailwind text-color classes for this item's icon (and its active highlight). */
   color?: string;
+  /** Classes for the rounded tile behind the icon (background, ring). Omit for a bare icon. */
+  tile?: string;
 }
+
+/** The shared navy app-icon tile: a soft vertical gradient with a light top edge. */
+export const NAVY_TILE =
+  "bg-gradient-to-b from-[oklch(0.46_0.09_255)] to-[oklch(0.3_0.075_255)] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_6px_14px_-6px_oklch(0.3_0.08_255/0.7)] dark:from-[oklch(0.5_0.09_250)] dark:to-[oklch(0.34_0.08_255)]";
 
 interface SectionDockProps<T extends string> {
   sections: DockSection<T>[];
@@ -55,6 +61,7 @@ function DockTile({
   label,
   icon: Icon,
   color = "text-foreground/70",
+  tile,
   active,
   onClick,
 }: {
@@ -62,6 +69,7 @@ function DockTile({
   label: string;
   icon: DockIcon;
   color?: string;
+  tile?: string;
   active?: boolean;
   onClick: () => void;
 }) {
@@ -78,10 +86,11 @@ function DockTile({
         whileTap={{ scale: 0.9 }}
         className={cn(
           "relative flex items-center justify-center rounded-xl transition-transform duration-300 hover:scale-105",
-          color,
+          tile ?? color,
+          tile && active && "ring-2 ring-gold ring-offset-2 ring-offset-transparent",
         )}
       >
-        {active && (
+        {active && !tile && (
           <motion.span
             layoutId="dock-active"
             transition={{ type: "spring", stiffness: 380, damping: 32 }}
@@ -93,7 +102,7 @@ function DockTile({
       <span
         className={cn(
           "mt-0.5 whitespace-nowrap text-[9px] font-medium uppercase tracking-normal transition-colors sm:text-[10px] sm:tracking-[0.06em]",
-          active ? color : "text-foreground/55",
+          active ? (color === "text-primary" ? "text-primary" : color) : "text-foreground/60",
         )}
       >
         {label}
@@ -172,6 +181,7 @@ export function SectionDock<T extends string>({
                   label={s.label}
                   icon={s.icon}
                   color={s.color}
+                  tile={s.tile}
                   active={s.id === active}
                   onClick={() => {
                     onSelect(s.id);
@@ -183,8 +193,9 @@ export function SectionDock<T extends string>({
               <DockTile
                 mouseX={mouseX}
                 label="Contact"
-                icon={PiEnvelopeSimpleDuotone}
+                icon={PiEnvelopeSimpleFill}
                 color="text-primary"
+                tile={NAVY_TILE}
                 onClick={() => {
                   onContact();
                   setOpen(false);

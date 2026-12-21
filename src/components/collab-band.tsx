@@ -10,14 +10,14 @@ export function CollabBand({ onContact }: { onContact: () => void }) {
   return (
     <div className="mx-auto w-full max-w-6xl px-5 pb-6 md:px-10 md:pb-10">
       <Reveal>
-        <div className="relative overflow-hidden rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/12 via-[oklch(0.62_0.17_300/0.08)] to-[oklch(0.72_0.13_210/0.1)] p-7 md:p-10">
+        <div className="relative overflow-hidden rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/10 via-gold/10 to-transparent p-7 md:p-10">
           <div
             aria-hidden
             className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full bg-primary/20 blur-3xl"
           />
           <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div className="max-w-xl">
-              <span className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-primary">
+              <span className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-primary">
                 Let&rsquo;s collaborate
               </span>
               <h2 className="mt-2 text-3xl tracking-tight text-foreground md:text-4xl">

@@ -5,6 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-plex-sans);
@@ -50,24 +52,26 @@
 
 :root {
   /* Ink-navy text on a cool off-white, with one indigo accent. */
-  --background: oklch(0.985 0.004 258);
-  --foreground: oklch(0.2 0.035 262);
+  --background: oklch(0.983 0.006 90);
+  --foreground: oklch(0.2 0.04 255);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.035 262);
+  --card-foreground: oklch(0.2 0.035 255);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.035 262);
-  --primary: oklch(0.47 0.17 264);
-  --primary-foreground: oklch(0.99 0.005 262);
-  --secondary: oklch(0.96 0.008 262);
-  --secondary-foreground: oklch(0.26 0.05 262);
-  --muted: oklch(0.96 0.008 262);
-  --muted-foreground: oklch(0.44 0.035 262);
-  --accent: oklch(0.94 0.025 264);
-  --accent-foreground: oklch(0.32 0.1 264);
+  --popover-foreground: oklch(0.2 0.035 255);
+  --primary: oklch(0.36 0.085 255);
+  --gold: oklch(0.76 0.13 82);
+  --gold-ink: oklch(0.47 0.11 72);
+  --primary-foreground: oklch(0.99 0.005 255);
+  --secondary: oklch(0.96 0.008 255);
+  --secondary-foreground: oklch(0.26 0.05 255);
+  --muted: oklch(0.96 0.008 255);
+  --muted-foreground: oklch(0.44 0.035 255);
+  --accent: oklch(0.95 0.03 88);
+  --accent-foreground: oklch(0.3 0.06 255);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.91 0.01 262);
-  --input: oklch(0.91 0.01 262);
-  --ring: oklch(0.55 0.15 264);
+  --border: oklch(0.91 0.01 255);
+  --input: oklch(0.91 0.01 255);
+  --ring: oklch(0.5 0.1 255);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -83,36 +87,38 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
   --glass-tint: color-mix(in oklab, white 72%, transparent);
-  --glass-edge: oklch(0.2 0.035 262 / 9%);
+  --glass-edge: oklch(0.2 0.035 255 / 9%);
   --glass-highlight: rgb(255 255 255 / 0.8);
-  --glass-shadow: rgb(23 32 77 / 0.16);
-  --lift-shadow: rgb(38 56 150 / 0.32);
+  --glass-shadow: rgb(15 30 60 / 0.16);
+  --lift-shadow: rgb(30 58 95 / 0.32);
 }
 
 .dark {
-  --glass-tint: color-mix(in oklab, oklch(0.22 0.03 262) 62%, transparent);
+  --glass-tint: color-mix(in oklab, oklch(0.22 0.03 255) 62%, transparent);
   --glass-edge: rgb(255 255 255 / 9%);
   --glass-highlight: rgb(255 255 255 / 0.07);
   --glass-shadow: rgb(0 0 0 / 0.55);
-  --lift-shadow: rgb(96 124 255 / 0.4);
-  --background: oklch(0.155 0.025 262);
-  --foreground: oklch(0.96 0.008 262);
-  --card: oklch(0.21 0.028 262);
-  --card-foreground: oklch(0.96 0.008 262);
-  --popover: oklch(0.21 0.028 262);
-  --popover-foreground: oklch(0.96 0.008 262);
-  --primary: oklch(0.76 0.12 264);
-  --primary-foreground: oklch(0.16 0.04 264);
-  --secondary: oklch(0.27 0.025 262);
-  --secondary-foreground: oklch(0.96 0.008 262);
-  --muted: oklch(0.27 0.025 262);
-  --muted-foreground: oklch(0.76 0.035 262);
-  --accent: oklch(0.29 0.06 264);
-  --accent-foreground: oklch(0.9 0.05 264);
+  --lift-shadow: rgb(130 170 230 / 0.35);
+  --background: oklch(0.165 0.03 255);
+  --foreground: oklch(0.96 0.008 255);
+  --card: oklch(0.21 0.028 255);
+  --card-foreground: oklch(0.96 0.008 255);
+  --popover: oklch(0.21 0.028 255);
+  --popover-foreground: oklch(0.96 0.008 255);
+  --primary: oklch(0.8 0.09 245);
+  --gold: oklch(0.82 0.12 85);
+  --gold-ink: oklch(0.82 0.12 85);
+  --primary-foreground: oklch(0.16 0.04 255);
+  --secondary: oklch(0.27 0.025 255);
+  --secondary-foreground: oklch(0.96 0.008 255);
+  --muted: oklch(0.27 0.025 255);
+  --muted-foreground: oklch(0.76 0.035 255);
+  --accent: oklch(0.3 0.045 85);
+  --accent-foreground: oklch(0.92 0.05 88);
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.68 0.12 264);
+  --ring: oklch(0.7 0.09 245);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -221,17 +227,57 @@ body::after {
   }
   body {
     @apply bg-background text-foreground;
+    line-height: 1.65;
+    letter-spacing: 0.005em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-kerning: normal;
+    font-feature-settings: "kern", "liga", "calt";
   }
   ::selection {
     background-color: color-mix(in oklab, var(--primary) 25%, transparent);
   }
   html {
     @apply font-sans;
+    scroll-behavior: smooth;
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  dd,
+  time {
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
   h1,
   h2,
   h3,
   h4 {
-    @apply font-heading tracking-tight;
+    @apply font-heading font-medium tracking-tight;
+    font-optical-sizing: auto;
+    font-feature-settings: "kern", "liga", "onum" 0;
+    line-height: 1.15;
   }
 }

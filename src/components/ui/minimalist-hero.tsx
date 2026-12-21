@@ -116,7 +116,7 @@ export const MinimalistHero = ({
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5 }}
-          className="-mb-2 text-center font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-foreground/60 sm:text-xs md:-mb-4"
+          className="-mb-2 text-center font-sans text-xs font-semibold uppercase tracking-[0.16em] text-foreground/60 sm:text-xs md:-mb-4"
         >
           {tagline}
         </motion.p>

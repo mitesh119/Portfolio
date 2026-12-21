@@ -1,18 +1,33 @@
 {
   "scholar": {
     "authorId": "6Nt1fYcAAAAJ",
-    "syncedAt": "2026-12-12",
-    "totalCitations": 49,
+    "syncedAt": "2026-12-21",
+    "totalCitations": 51,
     "citationsPerYear": {
       "2023": 0,
       "2024": 0,
       "2025": 5,
-      "2026": 44
+      "2026": 46
     },
-    "hIndex": 3
+    "hIndex": 4
   },
   "ignoredTitles": [],
   "publications": [
+    {
+      "title": "Tailoring Patterned Nanoparticle Localization on Janus Self-Assembled Monolayers via Ligand and Solvent Polarity",
+      "journal": "ChemRxiv (preprint)",
+      "year": "2026",
+      "authors": [
+        "Kush Kumar",
+        "Fuaadh Saneen PP",
+        "Miteshkumar Moirangthem",
+        "Amit Jaiswal",
+        "Santosh Kumar Meena"
+      ],
+      "link": "https://chemrxiv.org/doi/abs/10.26434/chemrxiv.15013867",
+      "scholarId": "6Nt1fYcAAAAJ:4DMP91E08xMC",
+      "citations": 0
+    },
     {
       "title": "Decoding Self‐Assembly of Amino Acids via Molecular Dynamics, Experiments, and Machine Learning",
       "journal": "Small Science",
@@ -131,7 +146,7 @@
       "link": "https://doi.org/10.1021/acs.langmuir.5c05632",
       "toc": "/images/toc/toc-1.png",
       "scholarId": "6Nt1fYcAAAAJ:hqOjcs7Dif8C",
-      "citations": 3
+      "citations": 4
     },
     {
       "title": "From Crystallites to Columns: Hierarchical Zn/Ni Bimetallic MOF-Biopolymer Composite Beads as High-Capacity Adsorbents for 17β-Estradiol in Water",
@@ -241,7 +256,7 @@
       "link": "https://doi.org/10.1002/aenm.202501214",
       "toc": "/images/toc/toc-7.jpg",
       "scholarId": "6Nt1fYcAAAAJ:UeHWp8X0CEIC",
-      "citations": 21
+      "citations": 22
     },
     {
       "title": "Supramolecular Gels from Sulfonic Acid-Containing Two-Component Gelators: Molecular Dynamics Simulation, Dye Absorption and Multianalyte Sensing Studies",
@@ -307,7 +322,8 @@
         76.9668
       ],
       "people": [
-        "Amit Jaiswal"
+        "Amit Jaiswal",
+        "Fuaadh Saneen PP"
       ]
     },
     {

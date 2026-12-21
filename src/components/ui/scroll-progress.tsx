@@ -12,7 +12,7 @@ export function ScrollProgress() {
     <motion.div
       aria-hidden
       style={{ scaleX: reduceMotion ? scrollYProgress : scaleX }}
-      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-primary via-[oklch(0.62_0.17_300)] to-[oklch(0.72_0.13_210)]"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-primary via-gold to-gold"
     />
   );
 }

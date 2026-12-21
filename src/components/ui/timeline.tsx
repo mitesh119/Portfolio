@@ -28,18 +28,18 @@ export interface TimelineEntry {
 }
 
 const kinds: Record<TimelineKind, { icon: IconType; label: string; color: string }> = {
-  award: { icon: PiTrophyDuotone, label: "Award", color: "text-amber-500 dark:text-amber-400" },
-  talk: { icon: PiMicrophoneStageDuotone, label: "Talk", color: "text-sky-500 dark:text-sky-400" },
+  award: { icon: PiTrophyDuotone, label: "Award", color: "text-gold-ink" },
+  talk: { icon: PiMicrophoneStageDuotone, label: "Talk", color: "text-primary" },
   education: {
     icon: PiGraduationCapDuotone,
     label: "Education",
-    color: "text-blue-500 dark:text-blue-400",
+    color: "text-primary",
   },
-  role: { icon: PiBriefcaseDuotone, label: "Role", color: "text-violet-500 dark:text-violet-400" },
+  role: { icon: PiBriefcaseDuotone, label: "Role", color: "text-primary" },
   training: {
     icon: PiChalkboardTeacherDuotone,
     label: "Training",
-    color: "text-emerald-500 dark:text-emerald-400",
+    color: "text-[oklch(0.46_0.1_190)] dark:text-[oklch(0.8_0.09_190)]",
   },
   sport: {
     icon: PiPersonSimpleRunDuotone,

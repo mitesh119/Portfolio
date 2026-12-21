@@ -14,7 +14,7 @@ function HeadingAccent({ className }: { className?: string }) {
       viewport={{ once: true }}
       transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
-        "mt-3 block h-[3px] rounded-full bg-gradient-to-r from-primary via-[oklch(0.62_0.17_300)] to-transparent",
+        "mt-3 block h-[3px] rounded-full bg-gradient-to-r from-primary via-gold to-transparent",
         className
       )}
     />
@@ -35,7 +35,7 @@ export function SectionHeading({
   return (
     <header className={cn("max-w-3xl", className)}>
       {eyebrow && (
-        <span className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-primary">
+        <span className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-primary">
           {eyebrow}
         </span>
       )}
