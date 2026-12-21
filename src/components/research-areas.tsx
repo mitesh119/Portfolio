@@ -179,7 +179,7 @@ function PublicationChips({ pub }: { pub: Publication }) {
           href={pub.link}
           target="_blank"
           rel="noopener noreferrer"
-          className={`${detailChip} transition-colors hover:border-[var(--year-color)] hover:text-[var(--year-color)]`}
+          className={`${detailChip} relative before:absolute before:-inset-2 before:content-[''] transition-colors hover:border-[var(--year-color)] hover:text-[var(--year-color)]`}
         >
           DOI
           <PiArrowSquareOutDuotone className="h-3 w-3" />
@@ -210,7 +210,7 @@ function AuthorLine({ pub }: { pub: Publication }) {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="font-medium text-[var(--year-color)] underline-offset-2 hover:underline"
+          className="relative before:absolute before:-inset-2 before:content-[''] font-medium text-[var(--year-color)] underline-offset-2 hover:underline"
         >
           +{hidden} more
         </button>
@@ -219,7 +219,7 @@ function AuthorLine({ pub }: { pub: Publication }) {
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="ml-1.5 font-medium text-foreground/50 underline-offset-2 hover:underline"
+          className="relative before:absolute before:-inset-2 before:content-[''] ml-1.5 font-medium text-foreground/60 underline-offset-2 hover:underline"
         >
           show less
         </button>
@@ -329,7 +329,7 @@ export function Publications() {
                   aria-pressed={active}
                   onClick={() => setYearFilter(year)}
                   style={color?.style}
-                  className={`${color?.className ?? ""} inline-flex min-h-9 items-center rounded-full border px-3.5 text-xs font-medium transition-colors ${
+                  className={`${color?.className ?? ""} inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-colors ${
                     active
                       ? year === "all"
                         ? "border-primary bg-primary text-primary-foreground"
