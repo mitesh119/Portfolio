@@ -7,6 +7,8 @@ export interface GlobeMarker {
   location: [number, number];
   label: string;
   size?: number;
+  /** Overrides the marker colour (0–1 RGB), e.g. to set one place apart. */
+  color?: [number, number, number];
 }
 
 interface GlobePulseProps {
@@ -43,6 +45,7 @@ export function GlobePulse({ markers, className }: GlobePulseProps) {
         markers: markers.map((m, i) => ({
           location: m.location,
           size: (m.size ?? 0.06) + Math.abs(Math.sin(t * 1.6 + i * 1.1)) * 0.045,
+          color: m.color,
         })),
       });
       frameId = requestAnimationFrame(loop);
@@ -67,7 +70,7 @@ export function GlobePulse({ markers, className }: GlobePulseProps) {
           baseColor: [0.32, 0.36, 0.48],
           markerColor: [0.86, 0.15, 0.15],
           glowColor: [0.18, 0.36, 0.86],
-          markers: markers.map((m) => ({ location: m.location, size: m.size ?? 0.06 })),
+          markers: markers.map((m) => ({ location: m.location, size: m.size ?? 0.06, color: m.color })),
         });
         frameId = requestAnimationFrame(loop);
       } else {
