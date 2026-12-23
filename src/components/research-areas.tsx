@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { PiArrowSquareOutDuotone, PiFunnelSimpleDuotone, PiMagnifyingGlassDuotone, PiQuotesDuotone } from "react-icons/pi";
+import { PiArrowSquareOutDuotone, PiCheckCircleFill, PiFunnelSimpleDuotone, PiMagnifyingGlassDuotone, PiQuotesDuotone } from "react-icons/pi";
 import { TimelineImageSlot } from "@/components/ui/timeline-image-slot";
 import { PointDot } from "@/components/ui/point-dot";
 import researchData from "@/data/research.json";
@@ -18,6 +18,12 @@ interface Publication {
   toc?: string;
   /** Set when the author list does not include me but I am acknowledged in the paper. */
   acknowledged?: boolean;
+  /** Authors who contributed equally as first authors (marked with a dagger). */
+  coFirstAuthors?: string[];
+  /** "accepted" for a paper accepted but not yet published; shows an Accepted badge. Remove once it is out. */
+  status?: string;
+  /** Date of acceptance (YYYY-MM-DD), shown as a tooltip on the badge. */
+  acceptedOn?: string;
   /** Edited volume: counts as a publication, but its editor is not counted as a co-author. */
   edited?: boolean;
   /** Google Scholar's id for the paper and its citation count, both filled in by the sync script. */
@@ -80,6 +86,18 @@ const tocTrack = [...tocPubs, ...tocPubs];
 interface OngoingProject {
   slug: string;
   title: string;
+}
+
+function AcceptedBadge({ title, className = "" }: { title?: string; className?: string }) {
+  return (
+    <span
+      title={title}
+      className={`inline-flex items-center gap-1 rounded-full bg-emerald-600/12 px-2 py-0.5 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-600/25 dark:bg-emerald-400/15 dark:text-emerald-300 dark:ring-emerald-400/30 ${className}`}
+    >
+      <PiCheckCircleFill aria-hidden className="h-3.5 w-3.5" />
+      Accepted
+    </span>
+  );
 }
 
 // Real project titles, from the Ongoing Projects page.
@@ -203,6 +221,11 @@ function AuthorLine({ pub }: { pub: Publication }) {
       {visible.map(({ author }, i) => (
         <span key={author}>
           <span className={author === AUTHOR_NAME ? "font-semibold text-foreground" : undefined}>{author}</span>
+          {pub.coFirstAuthors?.includes(author) && (
+            <sup title="Co-first author (equal contribution)" className="ml-px font-bold text-[var(--year-color)]">
+              †
+            </sup>
+          )}
           {i < visible.length - 1 || hidden > 0 ? ", " : ""}
         </span>
       ))}
@@ -224,6 +247,11 @@ function AuthorLine({ pub }: { pub: Publication }) {
           show less
         </button>
       )}
+      {pub.coFirstAuthors?.length ? (
+        <span className="ml-2 whitespace-nowrap text-foreground/60">
+          <span className="font-bold text-[var(--year-color)]">†</span> Co-first authors
+        </span>
+      ) : null}
       {pub.acknowledged && (
         <>
           <span className="text-foreground/50"> · Acknowledged: </span>
@@ -263,6 +291,12 @@ function PublicationCard({ pub, index, number }: { pub: Publication; index: numb
         <p className="text-sm">
           <span className="font-semibold text-gold-ink">{pub.journal}</span>
           <span className="text-foreground/60">, {pub.year}</span>
+          {pub.status === "accepted" && (
+            <AcceptedBadge
+              className="ml-2 align-middle"
+              title={pub.acceptedOn ? `Accepted ${new Date(pub.acceptedOn).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}` : undefined}
+            />
+          )}
         </p>
         <AuthorLine pub={pub} />
         <PublicationChips pub={pub} />

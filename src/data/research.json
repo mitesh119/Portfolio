@@ -14,6 +14,28 @@
   "ignoredTitles": [],
   "publications": [
     {
+      "title": "Organic-Acid-Directed Hierarchical Silver Nanoflower Growth through Facet-Selective Binding for Antibacterial and Antibiofilm Activity",
+      "journal": "ACS Applied Materials & Interfaces",
+      "year": "2026",
+      "authors": [
+        "Vinay Mohan Kandpal",
+        "Miteshkumar Moirangthem",
+        "Disha Pramanick",
+        "Aman Srivastava",
+        "Swapnil Pratihari",
+        "Santosh Kumar Meena",
+        "Amit Jaiswal"
+      ],
+      "coFirstAuthors": [
+        "Vinay Mohan Kandpal",
+        "Miteshkumar Moirangthem"
+      ],
+      "link": "https://doi.org/10.1021/acsami.6c18722",
+      "status": "accepted",
+      "acceptedOn": "2026-12-11",
+      "citations": 0
+    },
+    {
       "title": "Tailoring Patterned Nanoparticle Localization on Janus Self-Assembled Monolayers via Ligand and Solvent Polarity",
       "journal": "ChemRxiv (preprint)",
       "year": "2026",
