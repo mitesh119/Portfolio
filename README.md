@@ -1,36 +1,24 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Miteshkumar Moirangthem, portfolio
 
-## Getting Started
+An [Astro](https://astro.build) site with one page and no server. Needs Node 22.23.4 or later.
 
-First, run the development server:
+    npm install
+    npm run dev       # local preview
+    npm run build     # static files in dist/, ready for Vercel, Netlify or any host
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+On Vercel the site picks up its own address. Elsewhere, or with a custom domain, set `SITE_URL` (for example `https://your-domain.com`) when building, so link previews work.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things are
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `src/data/content.js`: all text except publications (research areas, projects, path, NimbusMD, contact).
+- `src/data/research.json`: publications, citations and institutions. Same format as the previous site.
+- `scripts/sync-research.mjs` and `.github/workflows/sync-research.yml`: the weekly Google Scholar sync, carried over unchanged. It needs the `SERPAPI_KEY` secret (and optionally `OPENALEX_API_KEY`).
+- `src/scene/`: the 3D atoms. `systems.js` builds each model, `renderer.js` draws and inks them, `index.js` ties them to scrolling.
+- `src/scripts/loader.js`: the loading screen. It shows once per tab, follows real loading progress, and any click or key skips it.
+- `src/scripts/network.js`: the co-author molecule. Its topics are the `topics` list in `content.js`; a new paper that matches none gets its own group until you add it.
+- `scripts/make-land.mjs` (`npm run land`): the land on the globe. Run it when an institution in a new country is added. The regions the globe visits are the `regions` list in `content.js`.
+- `public/img/`: photos, paper graphics, logos.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+A new paper graphic goes in `public/img/` as `.webp`, and its `toc` field in `research.json` should read `/images/toc/<name>.webp`.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built with three.js, GSAP (ScrollTrigger, SplitText) and Lenis. The drawing style follows David Goodsell's molecular illustrations.

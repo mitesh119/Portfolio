@@ -1,0 +1,243 @@
+---
+import loader from "../scripts/loader.js?raw";
+import "@fontsource-variable/familjen-grotesk/wght.css";
+import "@fontsource-variable/instrument-sans/wght.css";
+import "../styles/site.css";
+import { person, areas, projects, path, nimbus, icons } from "../data/content.js";
+import { pubs, years, count, scholar, places, regions, find, graph, coauthors, growth, date } from "../data/research.js";
+
+const title = "Miteshkumar Moirangthem";
+const description = "Doctoral scholar in chemical engineering at IIT Ropar. Molecular dynamics and computational chemistry for nanoparticles, coatings, hydrogels, water harvesting and drug discovery. Director & CEO of NimbusMD.";
+const hosted = !Astro.site.href.includes("example.com");
+const ld = {
+  "@context": "https://schema.org", "@type": "Person", name: person.name, jobTitle: "Doctoral Scholar, Chemical Engineering", description,
+  affiliation: { "@type": "CollegeOrUniversity", name: "Indian Institute of Technology Ropar" },
+  worksFor: { "@type": "Organization", name: "NimbusMD Private Limited", url: nimbus.url },
+  sameAs: person.links.filter((l) => l[0] !== "NimbusMD").map((l) => l[1]),
+};
+// Same names as the section headings, in page order.
+const nav = [["about", "About"], ["research", "Research"], ["projects", "Projects"], ["publications", "Publications"], ["people", "Collaborators"], ["path", "Journey"], ["nimbusmd", "NimbusMD"], ["contact", "Contact"]];
+const kinds = [["All", "All", pubs.length], ["Journal article", "Journal articles", count("Journal article")], ["Preprint", "Preprints", count("Preprint")], ["Other", "Other", pubs.length - count("Journal article") - count("Preprint")]];
+const steps = [["All", "All"], ["Education", "Education"], ["Award", "Awards"], ["Role", "Roles"], ["Talk Training", "Talks and training"], ["Sport", "Sport"]];
+const inStep = (k) => path.flatMap((y) => y.items).filter(([kind]) => k === "All" || k.split(" ").includes(kind)).length;
+const short = (t) => (t.length > 96 ? t.split(":")[0] : t);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{title}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F9DAD3" />
+    <meta property="og:type" content="profile" /><meta property="og:title" content={title} /><meta property="og:description" content={description} />
+    {hosted && <><link rel="canonical" href={Astro.site.href} /><meta property="og:url" content={Astro.site.href} /><meta property="og:image" content={new URL("img/share.jpg", Astro.site).href} /><meta name="twitter:card" content="summary_large_image" /></>}
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, "\\u003c")} />
+    <script is:inline>document.documentElement.classList.add("js", "loading")</script>
+  </head>
+  <body>
+    <div id="load"><canvas aria-hidden="true"></canvas><p role="status"><span class="sr">Loading</span><span aria-hidden="true"><b>0</b> of 91 atoms in place</span></p></div>
+    <script is:inline set:html={loader} />
+    <a class="skip" href="#about">Skip to content</a>
+    <canvas id="atoms" aria-hidden="true"></canvas>
+    <header id="nav">
+      <a class="brand" href="#top"><i></i><b>Mitesh<span> Moirangthem</span></b></a>
+      <nav id="menu" aria-label="Main">{nav.map(([id, t]) => <a href={`#${id}`}>{t}</a>)}</nav>
+      <button id="burger" class="btn small" aria-expanded="false" aria-controls="menu">Menu</button>
+    </header>
+
+    <main>
+      <section id="top" class="hero" data-scene data-stop="nanoparticle" data-ground="#F9DAD3" data-x=".46" data-zoom="1.1" data-mz="1.2" data-tilt=".3" data-amp=".9" data-col="580" data-cap="-.04" data-above=".hero .intro">
+        <div class="slot"></div>
+        <h1><span>Miteshkumar</span> <span>Moirangthem</span></h1>
+        <div class="intro">
+          <p class="role">Computational chemist and PhD scholar at IIT Ropar</p>
+          <p>I use molecular dynamics to work out how nanoparticles, coatings, hydrogels and drug molecules behave, so the design happens on a screen before it happens in a flask.</p>
+        </div>
+      </section>
+
+      <section id="about" class="solid white about">
+        <div class="wrap">
+          <figure class="molecule">
+            <div class="a face"><img src="img/portrait.webp" width="470" height="470" alt="Portrait of Miteshkumar Moirangthem" /></div>
+            <div class="a iit"><img src="img/logo-iit-ropar.webp" width="227" height="250" alt="IIT Ropar" /></div>
+            <div class="a nim" role="img" aria-label="NimbusMD, the company Mitesh founded"><svg viewBox="40 36 174 184" aria-hidden="true"><path fill="#fff" d="M48 208V70A22 22 0 0 1 70 48H92V59.71A75 75 0 0 1 198 128V208H154V128A31 31 0 0 0 92 128V208Z" /><circle cx="123" cy="128" r="21" fill="#F2542D" /></svg></div>
+          </figure>
+          <div>
+            <h2>About me</h2>
+            <p class="lead">I am a doctoral scholar in chemical engineering at the Indian Institute of Technology Ropar and a DST-INSPIRE Senior Research Fellow, working with Dr. Santosh Kumar Meena.</p>
+            <p>I trained in chemistry first, with gold medals in both my BSc and MSc. I also run NimbusMD, a computational chemistry startup, and I am a peer reviewer for ACS, Wiley and Nature.</p>
+            <dl class="facts">
+              <div><dt>{count("Journal article")}</dt><dd>journal articles</dd></div>
+              <div><dt>{count("Preprint")}</dt><dd>preprints</dd></div>
+              <div><dt>{scholar.totalCitations}</dt><dd>citations</dd></div>
+              <div><dt>{coauthors}</dt><dd>co-authors</dd></div>
+            </dl>
+            <h3>Tools I work with</h3>
+            <ul class="tools">{person.tools.map((t) => <li>{t}</li>)}</ul>
+            <h3>Find me online</h3>
+            <ul class="links">{person.links.map(([t, h]) => <li><a href={h} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill={icons[t][0]} d={icons[t][1]} /></svg><span>{t}</span></a></li>)}<li><a href={`mailto:${person.email}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill={icons.Email[0]} d={icons.Email[1]} /></svg><span>Email</span></a></li></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="research" data-scene>
+        {areas.map((a) => (
+          <article class="step" data-stop={a.system} data-ground={a.ground} data-tilt={a.tilt} data-amp={a.amp} data-zoom="1">
+            <div class="card">
+              <h2>{a.title}</h2>
+              <p class="lead">{a.text}</p>
+              <ul class="key" aria-label="Colours in the model">{a.key.map(([c, t]) => <li><i style={`background:${c}`} />{t}</li>)}</ul>
+              <ul class="papers">
+                {a.papers.map(find).filter(Boolean).slice(0, 2).map((p) => <li><a href={p.link} target="_blank" rel="noopener">{short(p.title)}</a> <span>{p.venue}{p.kind === "Preprint" ? " preprint" : ""}, {p.year}</span></li>)}
+                {a.note?.map((n) => <li>{n}</li>)}
+              </ul>
+            </div>
+            <div class="slot"></div>
+          </article>
+        ))}
+      </section>
+
+      <section id="projects" class="solid butter">
+        <div class="wrap">
+          <div class="head"><h2>Ongoing projects</h2></div>
+          <ul id="work">{projects.map(([img, t], i) => <li hidden={i > 3}><figure><img src={`img/${img}.webp`} alt="" loading="lazy" /></figure><h3>{t}</h3></li>)}</ul>
+          <button class="btn more" id="more-work" aria-expanded="false" aria-controls="work">Show all {projects.length} projects</button>
+        </div>
+      </section>
+
+      <section id="publications" class="solid white">
+        <div class="wrap">
+          <div class="head">
+            <h2>Publications</h2>
+            <p class="lead">Cited {scholar.totalCitations} times on Google Scholar, as of {date(scholar.syncedAt)}. "Other" covers a book chapter, its volume and papers that acknowledge my work.</p>
+          </div>
+          <div class="growth">
+            {growth.map(({ name, points }) => (
+              <figure>
+                <figcaption>{name}</figcaption>
+                <ol>{points.map(({ year, n }) => <li><b>{n}</b><i style={`height:${Math.round((n / Math.max(1, ...points.map((p) => p.n))) * 72)}px`} /><span>{year}</span></li>)}</ol>
+              </figure>
+            ))}
+            <p>Running totals since I began my PhD in 2023.</p>
+          </div>
+          <div class="filters">
+            <input type="search" id="pub-q" placeholder="Search title, journal or author" aria-label="Search publications" />
+            <div class="row" role="group" aria-label="Filter by type">{kinds.map(([k, t, n], i) => <button class="btn small" data-kind={k} aria-pressed={i === 0 ? "true" : "false"}>{t} ({n})</button>)}</div>
+          </div>
+          <p id="pub-status" role="status"></p>
+          {years.map((y) => (
+            <div class="year" data-year>
+              <h3>{y}</h3>
+              <ol>
+                {pubs.filter((p) => p.year === y).map((p) => (
+                  <li class="pub" data-id={p.id} data-k={p.kind} data-s={`${p.title} ${p.journal} ${p.authors.join(" ")}`.toLowerCase()}>
+                    <div>
+                      <h4><a href={p.link} target="_blank" rel="noopener">{p.title}</a></h4>
+                      <p class="authors">{p.authors.map((a, i) => <>{i > 0 && ", "}{a === person.me ? <b>{a}</b> : a}{p.coFirstAuthors?.includes(a) && <sup title="Co-first author">†</sup>}</>)}{p.edited && " (editor)"}{p.coFirstAuthors && <span> († co-first authors)</span>}</p>
+                      <p class="meta"><b>{p.venue}</b><span>{p.kind}</span>{p.status === "accepted" && <span class="tag">Accepted {date(p.acceptedOn)}</span>}{p.citations > 0 && <span>{p.citations} {p.citations === 1 ? "citation" : "citations"}</span>}</p>
+                    </div>
+                    {p.toc && <img src={p.toc.replace("/images/toc/", "img/").replace(/\.\w+$/, ".webp")} alt="" loading="lazy" width="132" height="132" />}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
+
+          <button class="btn more" id="more-pubs">Show all {pubs.length} publications</button>
+        </div>
+      </section>
+
+      <div id="people">
+      <section class="solid white" aria-labelledby="co">
+        <div class="wrap">
+          <div class="head">
+            <h2 id="co">Co-authors</h2>
+            <p class="lead">{coauthors} people, joined to the topics we worked on together. Choose a name or topic to see the papers.</p>
+          </div>
+          <svg id="net" data-graph={JSON.stringify(graph)} role="group" aria-label={`${coauthors} co-authors, grouped by topic`}></svg>
+          <div id="net-info"><strong></strong><p></p><ul></ul></div>
+        </div>
+      </section>
+
+      <section id="collaborators" data-scene>
+        <div class="mark" data-stop="gas" data-ground="#F9DAD3" data-x="0" data-col="500" data-cap=".1" data-zoom="1" data-amp=".15"></div>
+        <div class="globe-row">
+          <div class="card">
+            <h2>Institutions</h2>
+            <p class="lead">{places.length} institutions, from Ropar and Imphal to Lyon, Bologna, Québec and New York State.</p>
+            <div class="row" role="group" aria-label="Show on the globe"><button class="btn small" data-region="-1" aria-pressed="true">World</button>{regions.map((r, i) => <button class="btn small" data-region={i} aria-pressed="false">{r.name}</button>)}</div>
+            <div class="regions">
+              {regions.map((r, i) => (
+                <div data-group={i}>
+                  <h3>{r.name}</h3>
+                  <ul class="places">{places.map((p, k) => p.region === i && <li><button data-place={k}><i class={p.home ? "home" : ""} /><b>{p.short}</b> {p.town}</button></li>)}</ul>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div class="slot" data-stop="globe" data-ground="#F9DAD3" data-zoom="1.12"></div>
+        </div>
+      </section>
+      </div>
+
+      <section id="path" class="solid white">
+        <div class="wrap">
+          <div class="head"><h2>My journey</h2><p class="lead">From a chemistry degree in Nagaland to simulation in Punjab, with some hockey and cricket on the way.</p>
+            <div class="row" role="group" aria-label="Show in the journey">{steps.map(([k, t], i) => <button class="btn small" data-step={k} aria-pressed={i === 0 ? "true" : "false"}>{t} ({inStep(k)})</button>)}</div>
+          </div>
+          <div class="path">
+            <svg id="walk" aria-hidden="true"><path class="ghost" /><path class="line" /><circle r="13" /></svg>
+            {path.map((y) => (
+              <article>
+                <h3>{y.year}</h3>
+                <div>
+                  <h4>{y.title}</h4>
+                  <ul>{y.items.map(([k, t]) => <li data-kind-of={k}><b class={k.toLowerCase()}>{k}</b><span>{t}</span></li>)}</ul>
+                  {y.photos.length > 0 && <div class="photos">{y.photos.slice(0, 3).map(([f, alt]) => <button data-photo={f} aria-label={`Enlarge: ${alt}`}><img src={`img/${f}.webp`} alt={alt} loading="lazy" /></button>)}</div>}
+                </div>
+              </article>
+            ))}
+          </div>
+          <blockquote><p>“{person.quote[0]}”</p><cite>{person.quote[1]}</cite></blockquote>
+        </div>
+      </section>
+
+      <section id="nimbusmd" class="solid navy">
+        <div class="wrap">
+          <div class="head">
+            <h2><img src="img/nimbusmd-horizontal-white.svg" alt="NimbusMD" width="1050" height="256" /></h2>
+            <p class="lead">The startup I am building to take computational chemistry out of the lab and into practical use. I am its Director and CEO. NimbusMD Private Limited is launching soon.</p>
+            <p class="ask">For a simulation project, a partnership or early access, <a href="#contact">contact me</a>.</p>
+            <div class="row"><a class="btn orange" href={nimbus.url} target="_blank" rel="noopener">Visit nimbusmd.co.in</a></div>
+          </div>
+          <ul class="offers">{nimbus.offers.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
+        </div>
+      </section>
+
+      <section id="contact" data-scene>
+        <div class="mark mid" data-stop="gas" data-col="780" data-cap=".2" data-above="#contact h2" data-ground="#F6C93A" data-zoom="1.1" data-x="0" data-amp=".25"></div>
+        <div class="wrap">
+          <h2>Contact me</h2>
+          <p class="lead">I am open to research collaborations, computational projects and conversations about simulation.</p>
+          <div class="mail"><a href={`mailto:${person.email}`}>{person.email}</a><button class="btn fill" id="copy" data-text={person.email}>Copy address</button></div>
+          <div class="foot">
+            <address>{person.name}<br />{person.address.map((l) => <>{l}<br /></>)}</address>
+            <ul class="links">{person.links.map(([t, h]) => <li><a href={h} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill={icons[t][0]} d={icons[t][1]} /></svg><span>{t}</span></a></li>)}</ul>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="solid ink"><div class="wrap"><span>© {new Date().getFullYear()} {person.name}. The 3D models are illustrations.</span><button class="link" id="still" aria-pressed="false">Pause animations</button><a href="#top">Back to top</a></div></footer>
+    <div id="globe-labels" aria-hidden="true">
+      <svg><path d="" /></svg>
+      {regions.map((r, i) => <strong data-area={i}>{r.name}</strong>)}
+      {places.map((p, i) => <span data-tag={i} class={p.home ? "home" : ""}>{p.tag}</span>)}
+    </div>
+    <dialog id="photo"><img alt="" /><p></p><button class="btn small">Close</button></dialog>
+    <script type="application/json" id="places" set:html={JSON.stringify(places.map(({ location, home, region }) => ({ location, home, region })))} />
+    <script type="application/json" id="regions" set:html={JSON.stringify(regions)} />
+    <script>import "../scripts/main.js";</script>
+  </body>
+</html>
